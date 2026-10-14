@@ -1,0 +1,3 @@
+aws_region       = "us-west-2"
+environment      = "production"
+dashboard_origin = "https://YOUR_SITE.netlify.app"

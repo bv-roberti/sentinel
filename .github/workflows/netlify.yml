@@ -1,0 +1,35 @@
+name: Deploy dashboard
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: netlify-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @h6/dashboard test
+      - run: |
+          test -n "$VITE_API_URL" && test -n "$VITE_COGNITO_AUTHORITY" && test -n "$VITE_COGNITO_CLIENT_ID" && test -n "$VITE_COGNITO_DOMAIN"
+          pnpm --filter @h6/dashboard build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_DEVICE_ID: ${{ vars.VITE_DEVICE_ID }}
+          VITE_COGNITO_AUTHORITY: ${{ vars.VITE_COGNITO_AUTHORITY }}
+          VITE_COGNITO_CLIENT_ID: ${{ vars.VITE_COGNITO_CLIENT_ID }}
+          VITE_COGNITO_DOMAIN: ${{ vars.VITE_COGNITO_DOMAIN }}
+          VITE_MAP_STYLE_URL: ${{ vars.VITE_MAP_STYLE_URL }}
+      - run: pnpm dlx netlify-cli@23.10.0 deploy --no-build --prod --dir=frontend/dist
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}

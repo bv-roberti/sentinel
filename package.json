@@ -1,0 +1,13 @@
+{
+  "name": "h6-gps-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --filter @h6/dashboard dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "infra:validate": "terraform -chdir=infrastructure validate",
+    "infra:test": "terraform -chdir=infrastructure test"
+  }
+}

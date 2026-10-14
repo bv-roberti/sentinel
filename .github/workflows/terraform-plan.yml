@@ -1,0 +1,40 @@
+name: Plan AWS (Terraform)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: terraform-production
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.13.5'
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-west-2' }}
+      - name: Configure existing remote state bucket
+        working-directory: infrastructure
+        env:
+          STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+          STATE_REGION: ${{ vars.TF_STATE_REGION || vars.AWS_REGION || 'us-west-2' }}
+        run: |
+          test -n "$STATE_BUCKET"
+          printf 'terraform { backend "s3" {} }\n' > backend.tf
+          terraform init -input=false -backend-config="bucket=$STATE_BUCKET" -backend-config="key=sentinel/production.tfstate" -backend-config="region=$STATE_REGION" -backend-config="encrypt=true" -backend-config="use_lockfile=true"
+      - run: terraform validate
+        working-directory: infrastructure
+      - name: Preview changes for operator review
+        run: terraform plan -input=false -no-color
+        working-directory: infrastructure
+        env:
+          TF_VAR_aws_region: ${{ vars.AWS_REGION || 'us-west-2' }}
+          TF_VAR_dashboard_origin: ${{ vars.DASHBOARD_ORIGIN }}
+          TF_VAR_environment: production
