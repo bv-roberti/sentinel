@@ -29,3 +29,9 @@ Recorded 2026-10-10. Product name: **Sentinel**; monorepo/package name: **h6-gps
 ## Change recorded 2026-10-12
 
 17. **Owner-managed Terraform apply.** The owner chose Terraform for AWS provisioning. The initial, undeployed TypeScript CDK scaffold was replaced by native Terraform under infrastructure/. CI uses provider mocks and validation without AWS credentials. A manual OIDC workflow produces a plan against private remote state; applying remains an operator action. State, plan files and terraform.tfvars are ignored, while provider lock hashes are included with source. Terraform 1.13+ is required for the plan-time test mock configuration; the tested/pinned tool version is 1.13.5.
+
+## Change recorded 2026-10-16
+
+18. **Production dashboard origin.** Use https://sentinelwebapp.netlify.app as the production dashboard origin for API CORS and Cognito callback/logout URLs. Set it in the ignored infrastructure/terraform.tfvars without a trailing slash; example configuration retains placeholders.
+
+19. **Public deployment record.** Record the owner-reported successful production apply and its public resource identifiers in docs/PRODUCTION_DEPLOYMENT.md. Configure frontend build variables through the chosen deployment service and the embedded API hostname through existing USB provisioning. Keep credentials and state out of source control; cloud smoke tests and hardware release validation remain separate from the reported apply result.

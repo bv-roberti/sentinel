@@ -59,6 +59,8 @@ Open [the local dashboard](http://localhost:5173). The simulator posts authentic
 
 ## Deploy AWS
 
+For the deployed production resource IDs and frontend/device connection steps, see [Production deployment](docs/PRODUCTION_DEPLOYMENT.md).
+
 Use Terraform 1.13+ and AWS CLI v2 with SSO/a named profile. The tested Terraform version is 1.13.5. Choose your final Netlify HTTPS origin first. Follow [infrastructure/README.md](infrastructure/README.md) for state storage and complete deployment details.
 
 ```sh
