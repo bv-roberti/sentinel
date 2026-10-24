@@ -20,3 +20,42 @@ All items below are **unverified on physical hardware** until an operator record
 - [ ] Test weatherproofing, vibration, mounting, antenna placement, and service access on the bike.
 
 Deep sleep, accelerometer interrupts, remote OTA, remote notification dispatch and recovery from physical tampering are not implemented or claimed in v1.
+
+## Bench observation — 2026-10-24
+
+- Connected USB serial: COM3, 115200 baud. Firmware identified itself as an unencrypted development build.
+- Sent initial provisioning for device `h6` with Hologram APN `hologram`, empty cellular username/password, and the production API hostname. No credentials are included in this record.
+- Verified Amazon Root CA 1 against the certificate SHA-256 published by Amazon Trust Services; a host-side TLS connection validated the API certificate chain and hostname. This does not establish on-device TLS success.
+- Firmware advanced past provisioning and reported `Modem startup failed; inspect power, antenna, SIM and board revision.` A subsequent ESP32 reset again reached that failure without requesting provisioning, consistent with persisted settings.
+- APN use, LTE-M registration, GNSS, on-device TLS, and cloud ingestion remain unverified because modem initialization failed. Exact PCB revision, modem firmware, and electrical measurements have not been established; no acceptance checkbox is completed by this observation.
+- No firmware upload, filesystem initialization, or queue erase was performed.
+
+### Follow-up USB-only startup test
+
+- User photo shows T-SIM7000G marked `20-4-15`, with both antenna leads attached; user confirmed USB-only power and no battery.
+- Updated startup to hold GPIO25 DTR low, probe AT before pulsing PWRKEY, and use modem initialization without a forced software restart. These changes were tested together; the result does not isolate a single root cause.
+- `pio run -e h6-dev` passed. Uploaded only the application at `0x10000` with esptool; flash hash verification passed. Credential and LittleFS partitions were not written or erased.
+- Live COM3 output after reset: initial AT probe received no response, PWRKEY was pulsed, then `Modem AT response OK; initializing modem and SIM.`, `Modem initialization OK.`, and `Tracker started. Credentials are never printed.` No provisioning prompt occurred.
+- `pio test -e native` was attempted but could not build because host GCC/G++ were unavailable on PATH. No native test pass is claimed. `git diff --check` passed.
+- UART communication and tracker startup now work on this USB supply. LTE-M registration, APN data connection, GNSS fix, on-device TLS, ingestion, and transmit power margin remain unverified. The hardware acceptance checklist remains open.
+
+### Outdoor observation after startup fix
+
+- User moved the USB-powered tracker outdoors. Passive COM3 observation (no intentional reset) showed repeated `Queue full or unavailable: retained old data; new fix not saved.` This message is emitted after a GNSS fix passes the firmware's validity checks, so valid GPS fixes were observed indirectly.
+- Two `Sync OK; 0 queued.` messages confirmed successful cellular data and authenticated HTTPS application exchanges with the configured backend. They do not establish that any location was uploaded: position saving continued to fail, and the acknowledged batch contents were not inspected.
+- Queue persistence is now the outstanding failure. The generic message can mean capacity, free space, a retained pending file, or a file operation failure; no specific cause is established. No data was erased or filesystem formatted during this observation. Power margin, outage recovery, location ingestion, and the full hardware checklist remain open.
+
+### Queue diagnosis and recovery validation
+
+- Backed up the complete LittleFS partition (`0x217000`, length `0x1e9000`) to a private local directory outside the repository before repair. The backup contains one complete pending event and an empty queue.
+- Inspection with LittleFS reported `name_max=32`. Reproduced `LFS_ERR_NAMETOOLONG` when committing the original 48-character basename in an in-memory copy of that backup. A 31-character timestamp/base64url-ID name successfully recovered the exact same JSON. The original backup was unchanged.
+- The reboot's generic `LittleFS mount failed` message covered queue recovery as well as mounting: the backup mounts correctly, and the pending-file rename is the failing operation. No filesystem initialization or reformat is required.
+- Native firmware suite passed all five tests after adding the already installed MinGW compiler to this process's PATH, including compact-name encoding, preservation of ID bits, maximum timestamp, legacy ordering, and exclusion of quarantine/temp names.
+- An independent check decoded 1,000 generated C++ filenames with Python's base64url decoder: all were 31 characters, unique for the test IDs, and preserved all 128 ID bits.
+
+### Live recovery, ingestion, and dashboard verification
+
+- Final `h6-dev` build passed using the external build directory `C:\Users\tutuw\.cache\h6-firmware-build`. Application-only flash at `0x10000` passed esptool hash verification; no credential or filesystem partition was flashed. Earlier redundant builds were interrupted; no final release (`h6`) build is claimed for this queue change.
+- Physical serial output confirmed `Queue pending record recovered.`, successful modem initialization, `GPS position saved to queue.`, and `Sync OK; sent=2 accepted=2 expired=0; 0 queued.` The recovered pending event and one new position were accepted by AWS.
+- On 2026-10-24 at approximately 11:25 AM America/Los_Angeles, the signed-in production dashboard at https://sentinelwebapp.netlify.app/ showed `Tracker online`, `GPS signal Acquired`, reported accuracy ±5 m, current speed 0 km/h, and a fresh last-contact/location timestamp. Coordinates changed from the old stored location to the new physical-device fix. The Locate bike control was used to center the map. Exact coordinates are omitted from this public record.
+- Battery displayed 0% with no battery installed; this is not evidence of a failed cellular connection. No ride was yet listed for this stationary check. Motion/ride history, geofence alerts, prolonged outages, power-fail recovery, negative TLS cases, and the full release checklist remain unverified.

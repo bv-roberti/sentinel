@@ -2,6 +2,8 @@
 
 Target: ESP32-WROVER-B with SIM7000G. Verify your PCB revision against the [LILYGO schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G/tree/master/schematic). The firmware assumes modem RX/TX 26/27, power key 4, active-low LED 12, battery ADC 35, and GNSS antenna power through modem GPIO4. USB serial is 115200 baud.
 
+Modem DTR is held low on GPIO25 to keep its UART awake. Startup probes AT before pulsing the power key, then initializes the modem and SIM. Serial status distinguishes no UART response from initialization failure; neither alone proves insufficient USB power. Startup follows the pin mapping and DTR guidance in [LILYGO ATdebug](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/main/examples/ATdebug).
+
 ## Bench setup
 
 Install Python 3.13 and `pip install platformio==6.2.0 pyserial`. Attach LTE and GNSS antennas, a suitable SIM with active LTE-M service, and a properly oriented supported backup cell. Use a regulated supply designed for modem current peaks. Do not connect the H6 traction battery directly; choose a fused, protected DC-DC supply rated for its actual pack voltage and transients. Consult a qualified installer for bike wiring.
@@ -39,6 +41,7 @@ TLS 1.2 is performed on ESP32 with ESP_SSLClient over TinyGSM's TCP connection. 
 - GNSS probe target: 2 seconds. Capture target: 10 seconds moving, 5 minutes stationary, 60-second motion hold after the last ≥3 km/h fix.
 - Cellular: LTE only, CAT-M preferred. Validate carrier support, bands, APN, SIM PIN requirements and roaming. This v1 expects an unlocked SIM and an APN without username/password.
 - Queue: up to 2048 immutable samples, atomic files, oldest first, batches of 20. Acknowledgments and explicit expiration release files. HTTP errors, malformed responses and unknown acknowledgments retain data. Full storage signals a fault and retains older data. Backoff doubles to five minutes; successful connections drain the backlog.
+- Queue filenames fit existing LittleFS images with a 32-character name limit. Pending records recover into compact 31-character names without changing their JSON or event IDs; legacy `.json` names remain readable. Corrupt queued records move to `/quarantine/`. Do not use `uploadfs` to repair a pending-file error.
 - Configuration is cached in NVS and evaluated locally. Backend generates authoritative alerts. Apply acknowledgment is reported on the following synchronization.
 - Battery is an approximate backup-cell percentage. Calibrate ADC divider/attenuation and cell curve; TinyGSM's GNSS HDOP is converted to estimated meters using 5 m UERE. Neither is a measured precision guarantee.
 - Blocking modem connection attempts can extend sampling intervals. GNSS, modem and TLS share a serial path; no real-time guarantee is claimed during outages. Future work can move to nonblocking modem state machines.

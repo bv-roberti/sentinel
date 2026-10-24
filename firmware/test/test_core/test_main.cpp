@@ -1,5 +1,6 @@
 #include <unity.h>
 #include "tracker_core.h"
+#include "queue_path.h"
 void setUp() {}
 void tearDown() {}
 void timing() {
@@ -20,4 +21,24 @@ void future_motion_sensor() {
   h6::Motion m; m.observe(0, 20, true);
   TEST_ASSERT_EQUAL_UINT32(10000, m.interval(30));
 }
-int main() { UNITY_BEGIN(); RUN_TEST(timing); RUN_TEST(geofence); RUN_TEST(future_motion_sensor); return UNITY_END(); }
+void queue_names_fit_existing_filesystem() {
+  auto name = h6::queueName(0x12345678, "00112233445566778899aabbccddeeff");
+  TEST_ASSERT_EQUAL_STRING("12345678-ABEiM0RVZneImaq7zN3u_w", name.c_str());
+  TEST_ASSERT_EQUAL_UINT32(31, name.size());
+  TEST_ASSERT_TRUE(h6::queueFile(name));
+  TEST_ASSERT_EQUAL_UINT32(0x12345678, h6::queueTimestamp("/queue/" + name));
+  TEST_ASSERT_EQUAL_STRING("ffffffff-_____________________w", h6::queueName(UINT32_MAX, "ffffffffffffffffffffffffffffffff").c_str());
+  TEST_ASSERT_NOT_EQUAL(h6::queueName(1, "00000000000000000000000000000000"), h6::queueName(1, "00000000000000000000000000000001"));
+  TEST_ASSERT_TRUE(h6::queueName(1, "invalid").empty());
+  TEST_ASSERT_TRUE(h6::queueName(1, "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz").empty());
+}
+void queue_legacy_order_and_quarantine() {
+  TEST_ASSERT_TRUE(h6::queueFile("1760000000-00112233445566778899aabbccddeeff.json"));
+  TEST_ASSERT_EQUAL_UINT32(1760000000, h6::queueTimestamp("/queue/1760000000-00112233445566778899aabbccddeeff.json"));
+  auto name = h6::queueName(1760000001, "00112233445566778899aabbccddeeff");
+  TEST_ASSERT_TRUE(h6::queueTimestamp(name) > 1760000000);
+  TEST_ASSERT_FALSE(h6::queueFile("pending.tmp"));
+  TEST_ASSERT_FALSE(h6::queueFile(name + ".bad"));
+  TEST_ASSERT_FALSE(h6::queueFile("gggggggg-ABEiM0RVZneImaq7zN3u_w"));
+}
+int main() { UNITY_BEGIN(); RUN_TEST(timing); RUN_TEST(geofence); RUN_TEST(future_motion_sensor); RUN_TEST(queue_names_fit_existing_filesystem); RUN_TEST(queue_legacy_order_and_quarantine); return UNITY_END(); }

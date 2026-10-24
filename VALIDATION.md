@@ -1,6 +1,12 @@
 # Validation and release status
 
-## Completed locally
+## Current physical-device status — 2026-10-24
+
+USB-only GPS ingestion and the production dashboard were verified on the physical T-SIM7000G after modem-startup and queue-filename repairs. AWS accepted two positions, including a recovered pending fix, and the signed-in dashboard displayed a fresh location. The final `h6-dev` build and five native tests passed. This remains a bench development build, not a fully validated secure release.
+
+Start with [the session handoff](docs/SESSION_HANDOFF.md) to resume battery and ride testing. [The hardware log](docs/HARDWARE_VALIDATION.md) separates observed results from outstanding checks.
+
+## Historical local validation — 2026-10-13
 
 | Check | Result |
 | --- | --- |
@@ -25,7 +31,7 @@ Firmware artifacts were built outside OneDrive in `C:\Users\tutuw\.cache\h6-firm
 
 The dashboard emits a Vite size warning for its approximately 1.06 MB uncompressed MapLibre chunk (286 KB gzipped). The map is loaded lazily; the main application chunk is approximately 315 KB (95 KB gzipped). This is an acknowledged performance limit, not a failed build.
 
-## Required before a real release
+## Original release checklist (historical; consult current hardware log)
 
 1. Owner runs an authenticated Terraform plan/apply in the chosen AWS account and region. No AWS resources have been provisioned by this work.
 2. Create a Cognito owner, provision a device secret, configure Netlify environment variables, and verify real Cognito login, CORS, IAM, ingestion replay, history and geofence alerts. No Netlify publication or GitHub Actions run is claimed.

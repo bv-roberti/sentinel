@@ -4,6 +4,7 @@
 #include <vector>
 #include <algorithm>
 #include "tracker_core.h"
+#include "queue_path.h"
 
 // One atomic file per immutable event; no destructive queue rewrite on acknowledgment.
 class OfflineQueue {
@@ -12,14 +13,18 @@ class OfflineQueue {
     // A mount failure MUST NOT auto-format: that would erase unacknowledged locations.
     if (!LittleFS.begin(false)) return false;
     if (!LittleFS.exists("/queue") && !LittleFS.mkdir("/queue")) return false;
+    if (!LittleFS.exists("/quarantine") && !LittleFS.mkdir("/quarantine")) return false;
     // A fully written temporary file is recoverable; a partial one is quarantined.
     if (LittleFS.exists("/pending.tmp")) {
       JsonDocument doc;
       File file = LittleFS.open("/pending.tmp", "r");
       auto error = deserializeJson(doc, file); file.close();
       if (!error && doc["id"].is<const char*>() && doc["timestamp"].is<uint32_t>()) {
-        String target = "/queue/" + String(doc["timestamp"].as<uint32_t>()) + "-" + doc["id"].as<String>() + ".json";
-        if (!LittleFS.rename("/pending.tmp", target)) return false;
+        const auto name = h6::queueName(doc["timestamp"].as<uint32_t>(), doc["id"].as<const char*>());
+        if (name.empty()) return false;
+        String target = String("/queue/") + name.c_str();
+        if (LittleFS.exists(target) || !LittleFS.rename("/pending.tmp", target)) return false;
+        Serial.println("Queue pending record recovered.");
       } else {
         LittleFS.rename("/pending.tmp", "/partial-" + String(esp_random()) + ".bad");
       }
@@ -31,21 +36,36 @@ class OfflineQueue {
     File dir = LittleFS.open("/queue");
     for (File file = dir.openNextFile(); file; file = dir.openNextFile()) {
       String path = file.path();
-      if (path.endsWith(".json")) result.emplace_back(path);
+      const String name = path.substring(path.lastIndexOf('/') + 1);
+      if (h6::queueFile(name.c_str())) result.emplace_back(path);
       file.close();
     }
-    std::sort(result.begin(), result.end());
+    std::sort(result.begin(), result.end(), [](const String& a, const String& b) {
+      const auto ta = h6::queueTimestamp(a.c_str()), tb = h6::queueTimestamp(b.c_str());
+      return ta == tb ? a < b : ta < tb;
+    });
     return result;
   }
   bool push(const JsonDocument& event) {
-    if (files().size() >= h6::MaxQueue || LittleFS.totalBytes() - LittleFS.usedBytes() < 8192) return false;
-    if (LittleFS.exists("/pending.tmp")) return false; // Preserve a failed write for boot recovery.
+    const auto name = h6::queueName(event["timestamp"].as<uint32_t>(), event["id"] | "");
+    if (name.empty()) return false;
+    const size_t count = files().size(), total = LittleFS.totalBytes(), used = LittleFS.usedBytes();
+    if (count >= h6::MaxQueue || used > total || total - used < 8192) {
+      Serial.printf("Queue capacity: files=%u total=%u used=%u.\n", unsigned(count), unsigned(total), unsigned(used));
+      return false;
+    }
+    if (LittleFS.exists("/pending.tmp")) {
+      Serial.println("Queue write blocked by pending file; retained for boot recovery.");
+      return false;
+    }
     File file = LittleFS.open("/pending.tmp", "w");
-    if (!file) return false;
+    if (!file) { Serial.println("Queue temporary file open failed."); return false; }
     const size_t bytes = serializeJson(event, file); file.flush(); file.close();
-    if (bytes != measureJson(event)) return false;
-    String target = "/queue/" + String(event["timestamp"].as<uint32_t>()) + "-" + event["id"].as<String>() + ".json";
-    return LittleFS.rename("/pending.tmp", target);
+    if (bytes != measureJson(event)) { Serial.println("Queue temporary file write incomplete."); return false; }
+    String target = String("/queue/") + name.c_str();
+    if (LittleFS.exists(target)) { Serial.println("Queue target already exists; pending file retained."); return false; }
+    if (!LittleFS.rename("/pending.tmp", target)) { Serial.println("Queue commit rename failed; pending file retained."); return false; }
+    return true;
   }
   std::vector<String> batch(JsonArray output) {
     std::vector<String> paths;
@@ -54,8 +74,10 @@ class OfflineQueue {
       File file = LittleFS.open(path, "r");
       auto error = deserializeJson(event, file); file.close();
       if (error || !event["id"].is<const char*>()) {
-        LittleFS.rename(path, path + ".bad");
-        Serial.println("Queue corruption: file quarantined; inspect storage.");
+        const String quarantine = "/quarantine/" + path.substring(path.lastIndexOf('/') + 1);
+        if (!LittleFS.exists(quarantine) && LittleFS.rename(path, quarantine))
+          Serial.println("Queue corruption: file quarantined; inspect storage.");
+        else Serial.println("Queue quarantine failed; original file retained.");
         continue;
       }
       output.add(event.as<JsonObject>()); paths.push_back(path);

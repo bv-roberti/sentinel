@@ -2,6 +2,8 @@
 
 GPS tracking and theft awareness for a HiKNiGHT H6 electric bike, using a LILYGO T-SIM7000G. A TypeScript React dashboard, Python 3.13 serverless API, DynamoDB storage, Terraform infrastructure, and PlatformIO firmware live in one repository.
 
+**Resume here:** [2026-10-24 session handoff](docs/SESSION_HANDOFF.md) — live GPS uploads and dashboard updates verified on USB power; battery and ride testing next.
+
 **V1 provides:** a map, telemetry/freshness status, historical routes and inferred trips, arm/disarm, circular geofences, alert history, separate device/owner authentication, offline batch replay, and deployment workflows. Hardware acceptance and an authenticated live AWS deployment are separate release gates; see [VALIDATION.md](VALIDATION.md).
 
 ```text

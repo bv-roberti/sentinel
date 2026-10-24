@@ -11,7 +11,7 @@
 #include "tracker_core.h"
 #include "offline_queue.h"
 
-constexpr int ModemRx = 26, ModemTx = 27, ModemPowerKey = 4, Led = 12, BatteryAdc = 35;
+constexpr int ModemRx = 26, ModemTx = 27, ModemPowerKey = 4, ModemDtr = 25, Led = 12, BatteryAdc = 35;
 HardwareSerial modemSerial(1);
 TinyGsm modem(modemSerial);
 TinyGsmClient tcp(modem);
@@ -121,7 +121,7 @@ void probeGps() {
   char id[33]; snprintf(id, sizeof(id), "%08lx%08lx%08lx%08lx", (unsigned long)esp_random(), (unsigned long)esp_random(), (unsigned long)esp_random(), (unsigned long)esp_random());
   p["id"] = id; p["timestamp"] = timestamp; p["lat"] = lat; p["lon"] = lon;
   p["speed_kph"] = speed; p["battery_pct"] = batteryPct; p["accuracy_m"] = accuracy;
-  if (queue.push(p)) { lastSample = now; firstSample = false; storageFault = false; }
+  if (queue.push(p)) { lastSample = now; firstSample = false; storageFault = false; Serial.println("GPS position saved to queue."); }
   else { storageFault = true; Serial.println("Queue full or unavailable: retained old data; new fix not saved."); }
 }
 
@@ -171,7 +171,7 @@ bool synchronize() {
     config.set(result["config"]);
   }
   queue.acknowledge(sent, paths, result["accepted"].as<JsonArrayConst>(), result["expired"].as<JsonArrayConst>());
-  Serial.printf("Sync OK; %u queued.\n", unsigned(queue.files().size()));
+  Serial.printf("Sync OK; sent=%u accepted=%u expired=%u; %u queued.\n", unsigned(sent.size()), unsigned(result["accepted"].size()), unsigned(result["expired"].size()), unsigned(queue.files().size()));
   return true;
 }
 
@@ -181,9 +181,24 @@ void setup() {
   if (!secureStorage()) halt("Secure storage unavailable. Provision secure boot + flash encryption for release, or select h6-dev for bench testing.");
   loadCredentials();
   if (!queue.begin()) halt("LittleFS mount failed; initialize filesystem once, never erase a live queue.");
-  pinMode(ModemPowerKey, OUTPUT); digitalWrite(ModemPowerKey, HIGH); delay(1000); digitalWrite(ModemPowerKey, LOW);
-  modemSerial.begin(115200, SERIAL_8N1, ModemRx, ModemTx); delay(3000);
-  if (!modem.restart()) halt("Modem startup failed; inspect power, antenna, SIM and board revision.");
+  // LILYGO T-SIM7000G: hold DTR low to keep the modem UART awake.
+  pinMode(ModemDtr, OUTPUT); digitalWrite(ModemDtr, LOW);
+  pinMode(ModemPowerKey, OUTPUT); digitalWrite(ModemPowerKey, LOW);
+  modemSerial.begin(115200, SERIAL_8N1, ModemRx, ModemTx);
+  Serial.println("Checking modem AT response at 115200 baud.");
+  // An ESP32 reset need not power off the modem. Do not toggle a responsive modem.
+  if (!modem.testAT(3000L)) {
+    Serial.println("No AT response; pulsing modem power key.");
+    digitalWrite(ModemPowerKey, HIGH); delay(1000); digitalWrite(ModemPowerKey, LOW);
+    delay(3000);
+    if (!modem.testAT(15000L)) halt("Modem UART not responding; check power, baud rate and board wiring.");
+  }
+  Serial.println("Modem AT response OK; initializing modem and SIM.");
+  if (!modem.init()) {
+    Serial.printf("Modem initialization failed; SIM status=%d (1=ready, 2=locked, 0=error).\n", int(modem.getSimStatus()));
+    halt("Modem responded to AT but initialization failed.");
+  }
+  Serial.println("Modem initialization OK.");
   modem.setNetworkMode(38);  // LTE only
   modem.setPreferredMode(1);  // CAT-M (LTE-M)
   // Board GNSS antenna bias via SIM7000 GPIO4; validate on actual board revision.
