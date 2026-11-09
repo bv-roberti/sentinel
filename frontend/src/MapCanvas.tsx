@@ -5,10 +5,11 @@ import type { Fence, Position } from './types';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 const empty: FeatureCollection = { type: 'FeatureCollection', features: [] };
-export default function MapCanvas({ position, route, fence, focus }: { position: Position | null; route: Position[]; fence: Fence | null; focus: number }) {
+export default function MapCanvas({ position, route, fence, focus, onPick }: { position: Position | null; route: Position[]; fence: Fence | null; focus: number; onPick?: (lat: number, lon: number) => void }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const marker = useRef<maplibregl.Marker | null>(null);
+  const pick = useRef(onPick); pick.current = onPick;
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function MapCanvas({ position, route, fence, focus }: { position:
     } catch { setError('Map unavailable. Your browser may not support WebGL. Coordinates remain available below.'); return; }
     map.current = m;
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    m.on('click', e => pick.current?.(e.lngLat.lat, e.lngLat.wrap().lng));
     m.on('error', () => setError('Some map tiles could not load. Check your connection or map provider.'));
     m.on('load', () => {
       m.addSource('fence', { type: 'geojson', data: empty });
@@ -40,7 +42,7 @@ export default function MapCanvas({ position, route, fence, focus }: { position:
     if (!ready || !m) return;
     if (position) {
       if (!marker.current) {
-        const el = document.createElement('div'); el.className = 'bike-marker'; el.textContent = 'H6';
+        const el = document.createElement('div'); el.className = 'bike-marker'; el.textContent = 'Tag';
         marker.current = new maplibregl.Marker({ element: el }).setLngLat([position.lon, position.lat]).addTo(m);
         m.jumpTo({ center: [position.lon, position.lat] });
       } else marker.current.setLngLat([position.lon, position.lat]);
@@ -69,9 +71,10 @@ export default function MapCanvas({ position, route, fence, focus }: { position:
     if (route.length > 1) {
       const bounds = new maplibregl.LngLatBounds(); route.forEach(p => bounds.extend([p.lon, p.lat]));
       map.current.fitBounds(bounds, { padding: 70, maxZoom: 16 });
-    } else if (position) map.current.flyTo({ center: [position.lon, position.lat], zoom: 16 });
+    } else if (fence && onPick) map.current.flyTo({ center: [fence.lon, fence.lat], zoom: 14 });
+    else if (position) map.current.flyTo({ center: [position.lon, position.lat], zoom: 16 });
   // Focus only when explicitly requested, preserving manual map navigation during polling.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus, ready]);
-  return <><div className="map" ref={container} aria-label="Interactive bike location and route map" />{error && <div className="map-error" role="status">{error}</div>}</>;
+  return <><div className="map" ref={container} aria-label="Interactive tracker location and route map" />{error && <div className="map-error" role="status">{error}</div>}</>;
 }

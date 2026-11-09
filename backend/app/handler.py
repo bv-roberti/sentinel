@@ -73,7 +73,65 @@ def body(event):
 
 def public_config(device):
     return {"armed": device.get("armed", False), "geofence": device.get("geofence"),
+            "tracking_mode": device.get("tracking_mode", "everyday"), "live_until": device.get("live_until", 0),
             "version": int(device.get("version", 0)), "armed_since": device.get("armed_since", 0)}
+
+
+def contact_window(device):
+    pending = device.get("reported_config_version", -1) < device.get("version", 0)
+    return 1020 if device.get("tracking_policy_version", 0) >= 1 and (pending or device.get("tracking_mode") == "saver") else 420
+
+
+def owner_for(event):
+    claims = event.get("requestContext", {}).get("authorizer", {}).get("jwt", {}).get("claims", {})
+    if not claims.get("sub") or claims.get("token_use") != "access":
+        raise ApiError(401, "Dashboard access token required")
+    return claims["sub"]
+
+
+def device_name(value):
+    if not isinstance(value, str) or not 1 <= len(value.strip()) <= 60 or any(ord(c) < 32 for c in value):
+        raise ApiError(400, "Name must contain 1–60 characters")
+    return value.strip()
+
+
+def list_devices(event):
+    owner = owner_for(event)
+    args = {"IndexName": "owner-devices", "KeyConditionExpression": Key("owner_sub").eq(owner),
+            "ProjectionExpression": "device_id"}
+    items = []
+    while True:
+        page = table("devices").query(**args)
+        for row in page["Items"]:
+            # Recheck ownership against the base table: indexes are eventually consistent.
+            device = table("devices").get_item(Key={"device_id": row["device_id"]}, ConsistentRead=True).get("Item")
+            if device and device.get("owner_sub") == owner:
+                items.append({k: device.get(k) for k in ("device_id", "name", "last_seen", "battery_pct")})
+        if not page.get("LastEvaluatedKey"):
+            break
+        args["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+    return {"items": items}
+
+
+def claim_device(event):
+    owner = owner_for(event)
+    data = body(event)
+    device_id, code = data.get("device_id"), data.get("claim_code")
+    name = device_name(data.get("name"))
+    if not isinstance(device_id, str) or not ID.fullmatch(device_id) or not isinstance(code, str) or not 32 <= len(code) <= 128:
+        raise ApiError(400, "Enter the tag ID and setup code from its packaging")
+    try:
+        table("devices").update_item(
+            Key={"device_id": device_id},
+            UpdateExpression="SET owner_sub=:o, #n=:n REMOVE claim_hash",
+            ConditionExpression="attribute_exists(device_id) AND attribute_not_exists(owner_sub) AND claim_hash=:c AND enabled=:e",
+            ExpressionAttributeNames={"#n": "name"},
+            ExpressionAttributeValues={":o": owner, ":n": name, ":c": hashlib.sha256(code.encode()).hexdigest(), ":e": True})
+    except ClientError as exc:
+        if exc.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            raise ApiError(409, "Unable to add tracker. Check its setup code or whether it is already registered.") from None
+        raise
+    return {"device_id": device_id, "name": name}
 
 
 def device_for(event, device_id, device_auth=False):
@@ -88,10 +146,8 @@ def device_for(event, device_id, device_auth=False):
                 or not hmac.compare_digest(digest, device.get("token_hash", ""))):
             raise ApiError(401, "Invalid device credentials")
     else:
-        claims = event.get("requestContext", {}).get("authorizer", {}).get("jwt", {}).get("claims", {})
-        if not claims.get("sub") or claims.get("token_use") != "access":
-            raise ApiError(401, "Dashboard access token required")
-        if not device or claims["sub"] != device.get("owner_sub"):
+        owner = owner_for(event)
+        if not device or owner != device.get("owner_sub"):
             raise ApiError(404, "Device not found")
     return device
 
@@ -157,6 +213,7 @@ def ingest(event, device_id, now):
     if gps not in ("fix", "searching", "unknown"):
         raise ApiError(400, "Invalid GPS status")
     battery = number(data.get("battery_pct", positions[-1]["battery_pct"] if positions else 0), 0, 100, "battery")
+    policy = number(data.get("tracking_policy_version", 0), 0, 1, "tracking policy", True)
     config_version = number(data.get("config_version", 0), 0, 2**31, "config_version", True)
     accepted, expired = [], []
     for p in positions:
@@ -200,9 +257,9 @@ def ingest(event, device_id, now):
     try:
         table("devices").update_item(
             Key={"device_id": device_id},
-            UpdateExpression="SET last_seen = :now, gps_status = :gps, battery_pct = :battery, reported_config_version = :cv",
+            UpdateExpression="SET last_seen = :now, gps_status = :gps, battery_pct = :battery, reported_config_version = :cv, tracking_policy_version = :policy",
             ConditionExpression="attribute_exists(device_id) AND (attribute_not_exists(last_seen) OR last_seen <= :now)",
-            ExpressionAttributeValues=native({":now": now, ":gps": gps, ":battery": battery, ":cv": config_version}))
+            ExpressionAttributeValues=native({":now": now, ":gps": gps, ":battery": battery, ":cv": config_version, ":policy": policy}))
     except ClientError as exc:
         if exc.response["Error"]["Code"] != "ConditionalCheckFailedException":
             raise
@@ -247,20 +304,33 @@ def configure(event, device, now):
     if not isinstance(data.get("armed"), bool):
         raise ApiError(400, "armed must be boolean")
     version = number(data.get("version"), 0, 2**31, "version", True)
+    mode = data.get("tracking_mode", device.get("tracking_mode", "everyday"))
+    if mode not in ("everyday", "saver"):
+        raise ApiError(400, "Invalid tracking mode")
+    live_until = int(device.get("live_until", 0))
+    if "live_minutes" in data:
+        minutes = number(data["live_minutes"], 0, 60, "live duration", True)
+        if minutes not in (0, 15, 30, 60):
+            raise ApiError(400, "Choose 15, 30 or 60 minutes")
+        live_until = now + minutes * 60 if minutes else 0
+    if (mode != device.get("tracking_mode", "everyday") or "live_minutes" in data) and device.get("tracking_policy_version", 0) < 1:
+        raise ApiError(409, "This tracker needs a firmware update before changing tracking mode")
     fence = data.get("geofence")
     if fence is not None:
         if not isinstance(fence, dict):
             raise ApiError(400, "Invalid geofence")
         fence = {"lat": number(fence.get("lat"), -90, 90, "latitude"),
                  "lon": number(fence.get("lon"), -180, 180, "longitude"),
-                 "radius_m": number(fence.get("radius_m"), 50, 50000, "radius")}
+                 "radius_m": number(fence.get("radius_m"), 50, 50000, "radius"),
+                 "name": device_name(fence.get("name", "Safe zone"))}
     values = {":a": data["armed"], ":g": fence, ":v": version + 1, ":old": version,
+              ":mode": mode, ":live": live_until, ":owner": device["owner_sub"],
               ":now": now, ":since": now if data["armed"] and not device.get("armed") else device.get("armed_since", 0)}
     try:
         result = table("devices").update_item(
             Key={"device_id": device["device_id"]},
-            UpdateExpression="SET armed=:a, geofence=:g, #v=:v, armed_since=:since, config_changed_at=:now",
-            ConditionExpression="attribute_exists(device_id) AND #v=:old",
+            UpdateExpression="SET armed=:a, geofence=:g, #v=:v, armed_since=:since, config_changed_at=:now, tracking_mode=:mode, live_until=:live",
+            ConditionExpression="attribute_exists(device_id) AND #v=:old AND owner_sub=:owner",
             ExpressionAttributeNames={"#v": "version"}, ExpressionAttributeValues=native(values),
             ReturnValues="ALL_NEW")
     except ClientError as exc:
@@ -275,26 +345,39 @@ def handler(event, context):
         now = int(time.time())
         path = event.get("rawPath", "").strip("/").split("/")
         method = event.get("requestContext", {}).get("http", {}).get("method", "")
-        if len(path) != 4 or path[:2] != ["v1", "devices"]:
-            raise ApiError(404, "Route not found")
-        device_id, action = path[2:]
-        if action == "positions" and method == "POST":
-            result = ingest(event, device_id, now)
-        else:
-            device = device_for(event, device_id)
-            if method == "GET" and action == "status":
-                result = {"device_id": device_id, "name": device.get("name", "HiKNiGHT H6"),
-                          "latest_position": device.get("latest_position"), "last_seen": device.get("last_seen"),
-                          "battery_pct": device.get("battery_pct"), "gps_status": device.get("gps_status", "unknown"),
-                          "online": now - int(device.get("last_seen", 0)) <= 420,
-                          "config": public_config(device), "server_time": now}
-                result["reported_config_version"] = int(device.get("reported_config_version", -1))
-            elif method == "GET" and action in ("positions", "alerts"):
-                result = history(event, device_id, action, now)
-            elif method == "PUT" and action == "config":
-                result = configure(event, device, now)
+        if path == ["v1", "devices"] and method == "GET":
+            result = list_devices(event)
+        elif path == ["v1", "devices", "claim"] and method == "POST":
+            result = claim_device(event)
+        elif len(path) == 4 and path[:2] == ["v1", "devices"]:
+            device_id, action = path[2:]
+            if action == "positions" and method == "POST":
+                result = ingest(event, device_id, now)
             else:
-                raise ApiError(404, "Route not found")
+                device = device_for(event, device_id)
+                if method == "GET" and action == "status":
+                    result = {"device_id": device_id, "name": device.get("name", "My tracker"),
+                              "latest_position": device.get("latest_position"), "last_seen": device.get("last_seen"),
+                              "battery_pct": device.get("battery_pct"), "gps_status": device.get("gps_status", "unknown"),
+                              "online": now - int(device.get("last_seen", 0)) <= contact_window(device),
+                              "config": public_config(device), "server_time": now,
+                              "tracking_policy_version": device.get("tracking_policy_version", 0)}
+                    result["reported_config_version"] = int(device.get("reported_config_version", -1))
+                elif method == "GET" and action in ("positions", "alerts"):
+                    result = history(event, device_id, action, now)
+                elif method == "PUT" and action == "profile":
+                    name = device_name(body(event).get("name"))
+                    table("devices").update_item(Key={"device_id": device_id},
+                        UpdateExpression="SET #n=:n", ConditionExpression="owner_sub=:o",
+                        ExpressionAttributeNames={"#n": "name"},
+                        ExpressionAttributeValues={":n": name, ":o": device["owner_sub"]})
+                    result = {"device_id": device_id, "name": name}
+                elif method == "PUT" and action == "config":
+                    result = configure(event, device, now)
+                else:
+                    raise ApiError(404, "Route not found")
+        else:
+            raise ApiError(404, "Route not found")
         return {"statusCode": 200, "headers": {"content-type": "application/json", "cache-control": "no-store"},
                 "body": encode(result)}
     except ApiError as exc:

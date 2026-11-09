@@ -10,6 +10,9 @@ locals {
   }
   functions = toset(["ingestion", "dashboard"])
   routes = {
+    "GET /v1/devices"                       = "dashboard"
+    "POST /v1/devices/claim"                = "dashboard"
+    "PUT /v1/devices/{deviceId}/profile"    = "dashboard"
     "POST /v1/devices/{deviceId}/positions" = "ingestion"
     "GET /v1/devices/{deviceId}/status"     = "dashboard"
     "GET /v1/devices/{deviceId}/positions"  = "dashboard"
@@ -33,6 +36,21 @@ resource "aws_dynamodb_table" "tracker" {
     content {
       name = "sk"
       type = "S"
+    }
+  }
+  dynamic "attribute" {
+    for_each = each.value.historical ? [] : [1]
+    content {
+      name = "owner_sub"
+      type = "S"
+    }
+  }
+  dynamic "global_secondary_index" {
+    for_each = each.value.historical ? [] : [1]
+    content {
+      name            = "owner-devices"
+      hash_key        = "owner_sub"
+      projection_type = "KEYS_ONLY"
     }
   }
   dynamic "ttl" {
@@ -60,7 +78,7 @@ resource "aws_cognito_user_pool" "owners" {
   auto_verified_attributes = ["email"]
   deletion_protection      = "ACTIVE"
   admin_create_user_config {
-    allow_admin_create_user_only = true
+    allow_admin_create_user_only = false
   }
   password_policy {
     minimum_length    = 14
@@ -149,7 +167,7 @@ resource "aws_iam_role_policy" "lambda" {
       { Effect = "Allow", Action = ["dynamodb:GetItem", "dynamodb:PutItem"], Resource = [aws_dynamodb_table.tracker["positions"].arn] },
       { Effect = "Allow", Action = ["dynamodb:PutItem"], Resource = [aws_dynamodb_table.tracker["alerts"].arn] }
       ] : [
-      { Effect = "Allow", Action = ["dynamodb:Query"], Resource = [aws_dynamodb_table.tracker["positions"].arn, aws_dynamodb_table.tracker["alerts"].arn] }
+      { Effect = "Allow", Action = ["dynamodb:Query"], Resource = [aws_dynamodb_table.tracker["positions"].arn, aws_dynamodb_table.tracker["alerts"].arn, "${aws_dynamodb_table.tracker["devices"].arn}/index/owner-devices"] }
     ])
   })
 }

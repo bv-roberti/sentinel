@@ -114,7 +114,6 @@ Import this monorepo in Netlify with repository root as base directory. `netlify
 
 ```dotenv
 VITE_API_URL=https://API_ID.execute-api.us-west-2.amazonaws.com
-VITE_DEVICE_ID=h6
 VITE_LOCAL_AUTH=false
 VITE_COGNITO_AUTHORITY=https://cognito-idp.us-west-2.amazonaws.com/USER_POOL_ID
 VITE_COGNITO_CLIENT_ID=USER_POOL_CLIENT_ID
@@ -165,3 +164,13 @@ For the manual Netlify workflow, set `NETLIFY_SITE_ID` and the public `VITE_*` v
 - Last known position and owner/device metadata are retained until an administrator deletes the device. To remove all device data immediately, revoke credentials and delete its rows from all three tables; TTL only covers history.
 
 See [DECISIONS.md](DECISIONS.md), [API contract](docs/API.md), and [AGENTS.md](AGENTS.md) for architecture and contribution rules.
+
+## Customer onboarding and tracking policy
+
+The portal supports account-owned tracker lists, one-time setup-code claiming, renaming, and one named circular safe zone per tag. For a new customer tag, run `backend/scripts/provision_device.py --table <devices-table> --device <tag-id>` without `--owner-sub`. Provision only the credential file into firmware; deliver only the separate `provision-<tag-id>-claim.json` setup data to the customer. Both files are ignored secrets and must stay out of source control. Existing devices with an owner do not need to be reclaimed.
+
+Deploy the Terraform owner index, JWT dashboard routes and self-registration setting, then backend and frontend together. Wait for the owner index to become active. Review and apply Terraform through the existing owner-managed release process; these changes do not apply themselves. The portal no longer uses `VITE_DEVICE_ID`.
+
+Tracking controls require an ESP32 firmware build advertising tracking policy v1. The Mini Nordic firmware port remains outstanding. See `docs/HARDWARE_VALIDATION.md` before flashing/releasing new timing behavior. Everyday targets 10-second moving / 5-minute stationary updates; saver targets 15 minutes; temporary live sessions target 10 seconds and expire at a fixed UTC time. Mode changes arrive at the next successful sync. No battery runtime or immediate remote wake is guaranteed.
+
+Manual setup-code entry and map-point safe-zone editing are available. QR scanning, address search, multiple zones per tag and email/SMS/push notifications are not implemented. Protection activity is visible in the open portal.

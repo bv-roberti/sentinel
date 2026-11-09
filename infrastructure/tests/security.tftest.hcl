@@ -43,7 +43,7 @@ run "security_boundaries" {
     error_message = "Latest device state must outlive history; history tables must enable TTL."
   }
   assert {
-    condition     = alltrue([for key, route in aws_apigatewayv2_route.api : route.authorization_type == (startswith(key, "POST ") ? "NONE" : "JWT")])
+    condition     = alltrue([for key, route in aws_apigatewayv2_route.api : route.authorization_type == (key == "POST /v1/devices/{deviceId}/positions" ? "NONE" : "JWT")])
     error_message = "Dashboard routes require JWT; device ingestion uses separate handler authentication."
   }
   assert {

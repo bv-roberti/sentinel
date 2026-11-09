@@ -59,3 +59,15 @@ Deep sleep, accelerometer interrupts, remote OTA, remote notification dispatch a
 - Physical serial output confirmed `Queue pending record recovered.`, successful modem initialization, `GPS position saved to queue.`, and `Sync OK; sent=2 accepted=2 expired=0; 0 queued.` The recovered pending event and one new position were accepted by AWS.
 - On 2026-10-24 at approximately 11:25 AM America/Los_Angeles, the signed-in production dashboard at https://sentinelwebapp.netlify.app/ showed `Tracker online`, `GPS signal Acquired`, reported accuracy ±5 m, current speed 0 km/h, and a fresh last-contact/location timestamp. Coordinates changed from the old stored location to the new physical-device fix. The Locate bike control was used to center the map. Exact coordinates are omitted from this public record.
 - Battery displayed 0% with no battery installed; this is not evidence of a failed cellular connection. No ride was yet listed for this stationary check. Motion/ride history, geofence alerts, prolonged outages, power-fail recovery, negative TLS cases, and the full release checklist remain unverified.
+
+## Tracking policy v1 checklist — 2026-11-08 (not physically run)
+
+The portal introduces configurable sample/upload timing and fixed UTC live-session expiry. Complete these checks before releasing the updated firmware to customers; native tests and successful builds do not satisfy them.
+
+- [ ] Verify Everyday moving/stationary targets (10 s / 5 min), saver (15 min), and live (10 s), including modem stalls and retry backoff. Record observed timing rather than treating targets as deadlines.
+- [ ] Request live while stationary/in saver; verify next-sync delivery, subsequent config acknowledgment, 15/30/60-minute expiry and return to the prior regular mode. Verify expiry over reset and prolonged outage; an expired request must not restart a session.
+- [ ] Verify protection motion/geofence override in saver; check GPS uncertainty and delayed-upload behavior. Explain that this is not a guaranteed immediate alert or remote wake.
+- [ ] Measure current draw and usable runtime for each mode with the actual battery and SIM/carrier. GNSS continues probing; deep sleep remains disabled. Do not infer battery savings from fewer uploads alone.
+- [ ] Interrupt power during configuration persistence and queued uploads; confirm previously stored fixes survive until acknowledged and last applied configuration recovers.
+- [ ] Repeat certificate-chain, hostname and validity negative tests; confirm TLS has no insecure fallback after a mode change or reboot.
+- [ ] Verify old firmware remains usable for basic protection and reports no mode capability; test downgrade with a previously saved saver/live configuration.

@@ -9,6 +9,7 @@
 #include <nvs_flash.h>
 #include <sys/time.h>
 #include "tracker_core.h"
+#include "tracking_policy.h"
 #include "offline_queue.h"
 
 constexpr int ModemRx = 26, ModemTx = 27, ModemPowerKey = 4, ModemDtr = 25, Led = 12, BatteryAdc = 35;
@@ -95,6 +96,11 @@ float battery() {
   return constrain((volts - 3.3f) / 0.9f * 100.0f, 0.0f, 100.0f);
 }
 
+uint32_t trackingInterval(uint32_t now) {
+  return h6::trackingInterval(motion, now, String(config["tracking_mode"] | "everyday") == "saver",
+                             time(nullptr), config["live_until"] | int64_t(0), localTheft);
+}
+
 void probeGps() {
   float lat, lon, speed, hdop;
   int year, month, day, hour, minute, second;
@@ -116,7 +122,7 @@ void probeGps() {
       (speed >= 3 || (!fence.isNull() && h6::outside(lat, lon, fence["lat"], fence["lon"], fence["radius_m"], accuracy)));
   // Local monitoring raises sampling urgency; backend independently derives authoritative alerts.
   if (localTheft) motion.observe(3, now);
-  if (!firstSample && !h6::due(now, lastSample, motion.interval(now))) return;
+  if (!firstSample && !h6::due(now, lastSample, trackingInterval(now))) return;
   JsonDocument p;
   char id[33]; snprintf(id, sizeof(id), "%08lx%08lx%08lx%08lx", (unsigned long)esp_random(), (unsigned long)esp_random(), (unsigned long)esp_random(), (unsigned long)esp_random());
   p["id"] = id; p["timestamp"] = timestamp; p["lat"] = lat; p["lon"] = lon;
@@ -137,6 +143,7 @@ bool synchronize() {
   auto paths = queue.batch(sent);
   payload["gps_status"] = hasFix ? "fix" : "searching";
   payload["battery_pct"] = batteryPct;
+  payload["tracking_policy_version"] = 1;
   payload["config_version"] = config["version"] | 0;
   String body; serializeJson(payload, body);
   HttpClient http(tls, host.c_str(), 443);
@@ -216,7 +223,7 @@ void loop() {
     lastProbe = now; batteryPct = battery(); probeGps();
   }
   now = millis();
-  const uint32_t cadence = retryMs > 10000 ? retryMs : motion.interval(now);
+  const uint32_t cadence = retryMs > 10000 ? retryMs : trackingInterval(now);
   if (firstSync || h6::due(now, lastSync, cadence)) {
     firstSync = false;
     bool ok = synchronize(); lastSync = millis();

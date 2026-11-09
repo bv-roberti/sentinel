@@ -4,8 +4,9 @@ import time
 
 import boto3
 import pytest
-from app.handler import RETENTION, handler, table
 from moto import mock_aws
+
+from app.handler import RETENTION, handler, table
 
 TOKEN = "test-device-token-with-at-least-32-characters"
 
@@ -20,9 +21,15 @@ def database(monkeypatch):
             keys = [{"AttributeName": "device_id", "KeyType": "HASH"}]
             if name != "devices":
                 keys.append({"AttributeName": "sk", "KeyType": "RANGE"})
-            db.create_table(TableName=name, KeySchema=keys,
-                            AttributeDefinitions=[{"AttributeName": k["AttributeName"], "AttributeType": "S"} for k in keys],
-                            BillingMode="PAY_PER_REQUEST")
+            attrs = [{"AttributeName": k["AttributeName"], "AttributeType": "S"} for k in keys]
+            extra = {}
+            if name == "devices":
+                attrs.append({"AttributeName": "owner_sub", "AttributeType": "S"})
+                extra["GlobalSecondaryIndexes"] = [{"IndexName": "owner-devices",
+                    "KeySchema": [{"AttributeName": "owner_sub", "KeyType": "HASH"}],
+                    "Projection": {"ProjectionType": "KEYS_ONLY"}}]
+            db.create_table(TableName=name, KeySchema=keys, AttributeDefinitions=attrs,
+                            BillingMode="PAY_PER_REQUEST", **extra)
         table("devices").put_item(Item={"device_id": "h6", "owner_sub": "owner", "enabled": True,
                                         "token_hash": hashlib.sha256(TOKEN.encode()).hexdigest(),
                                         "armed": False, "version": 0})
@@ -48,6 +55,73 @@ def upload(*positions):
 def parsed(response):
     assert response["statusCode"] == 200, response
     return json.loads(response["body"])
+
+
+def account(path="/v1/devices", method="GET", data=None, owner="owner", token_use="access"):
+    return handler({"rawPath": path, "body": json.dumps(data or {}),
+                    "requestContext": {"http": {"method": method}, "authorizer": {"jwt": {
+                        "claims": {"sub": owner, "token_use": token_use}}}}}, None)
+
+
+def test_claim_is_single_use_and_never_exposes_credentials():
+    code = "test-claim-code-with-at-least-32-characters"
+    table("devices").put_item(Item={"device_id": "tag", "enabled": True, "version": 0,
+        "claim_hash": hashlib.sha256(code.encode()).hexdigest(), "token_hash": "private-digest"})
+    payload = {"device_id": "tag", "claim_code": code, "name": "Travel bag"}
+    assert account("/v1/devices/claim", "POST", payload, token_use="id")["statusCode"] == 401
+    assert account("/v1/devices/claim", "POST", {**payload, "claim_code": "x" * 40})["statusCode"] == 409
+    assert parsed(account("/v1/devices/claim", "POST", payload))["name"] == "Travel bag"
+    assert account("/v1/devices/claim", "POST", payload, owner="other")["statusCode"] == 409
+    assert "claim_hash" not in table("devices").get_item(Key={"device_id": "tag"})["Item"]
+    items = parsed(account())["items"]
+    assert {i["device_id"] for i in items} == {"h6", "tag"}
+    assert "hash" not in json.dumps(items)
+    assert parsed(account(owner="other"))["items"] == []
+    assert account("/v1/devices/tag/status", owner="other")["statusCode"] == 404
+
+
+def test_profile_ownership_and_name_validation():
+    assert call("profile", "PUT", {"name": "My bike"}, owner="other")["statusCode"] == 404
+    for name in ("", "   ", "x" * 61, 123, "bad\nname"):
+        assert call("profile", "PUT", {"name": name})["statusCode"] == 400
+    assert parsed(call("profile", "PUT", {"name": " My bike "}))["name"] == "My bike"
+    assert parsed(call())["name"] == "My bike"
+
+
+def test_tracking_requires_capability_and_live_session_preserves_base_mode(monkeypatch):
+    now = int(time.time())
+    monkeypatch.setattr("app.handler.time.time", lambda: now)
+    config = {"armed": False, "version": 0, "geofence": None, "tracking_mode": "saver"}
+    assert call("config", "PUT", config)["statusCode"] == 409
+    parsed(call("positions", "POST", {"positions": [], "tracking_policy_version": 1}))
+    saved = parsed(call("config", "PUT", {**config, "live_minutes": 15}))
+    assert saved["live_until"] == now + 900
+    assert saved["tracking_mode"] == "saver"
+    assert parsed(call())["reported_config_version"] < saved["version"]
+    # Editing a different setting cannot extend the session.
+    saved = parsed(call("config", "PUT", {**saved, "geofence": {"name": "Home", "lat": 0, "lon": 0, "radius_m": 200}}))
+    assert saved["live_until"] == now + 900
+    assert saved["geofence"]["name"] == "Home"
+    assert call("config", "PUT", {**saved, "live_minutes": 120})["statusCode"] == 400
+    assert call("config", "PUT", {**saved, "tracking_mode": "invalid"})["statusCode"] == 400
+    stopped = parsed(call("config", "PUT", {**saved, "live_minutes": 0}))
+    assert stopped["live_until"] == 0 and stopped["tracking_mode"] == "saver"
+
+
+def test_claim_cannot_take_an_existing_owned_device():
+    assert account("/v1/devices/claim", "POST", {"device_id": "h6", "name": "Stolen", "claim_code": TOKEN})["statusCode"] == 409
+    assert parsed(call())["device_id"] == "h6"
+
+
+def test_saver_heartbeat_does_not_appear_offline_early():
+    now = int(time.time())
+    table("devices").update_item(Key={"device_id": "h6"},
+        UpdateExpression="SET last_seen=:seen, tracking_mode=:m, tracking_policy_version=:p",
+        ExpressionAttributeValues={":seen": now - 900, ":m": "saver", ":p": 1})
+    assert parsed(call())["online"] is True
+    table("devices").update_item(Key={"device_id": "h6"}, UpdateExpression="SET last_seen=:seen",
+        ExpressionAttributeValues={":seen": now - 1100})
+    assert parsed(call())["online"] is False
 
 
 def test_vertical_slice_replay_and_monotonic_latest():

@@ -30,7 +30,7 @@ The manual GitHub workflow **Plan AWS (Terraform)** authenticates via AWS OIDC a
 ## Resources and protection
 
 - Three on-demand, encrypted DynamoDB tables: devices, positions/dedup markers, and alerts. History uses `expires_at` TTL, while devices preserve latest state without TTL. Only Devices enables PITR.
-- Cognito pool with administrator-created owners, a public authorization-code client (PKCE handled by dashboard), and hosted login domain.
+- Cognito pool with email-confirmed self-registration and administrator-created owners, a public authorization-code client (PKCE handled by dashboard), and hosted login domain.
 - Two Python 3.13 ARM64 Lambda functions with separate IAM roles. Ingestion can write history; dashboard can query it. Both roles can only write their own pre-created log groups, which expire after 30 days.
 - HTTP API with CORS restricted to the dashboard origin, Cognito JWT authorization on owner routes, and separate device-token validation in the ingestion handler. Burst 20/rate 10 request throttles.
 - No VPC, NAT gateway, WebSockets, always-on server, or notification service.

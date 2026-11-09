@@ -48,3 +48,5 @@ TLS 1.2 is performed on ESP32 with ESP_SSLClient over TinyGSM's TCP connection. 
 - Deep sleep is disabled. Motion sensor interface is present, but there is no accelerometer on this implementation.
 
 Run `pio test -e native` for timing/geofence core tests on a host with GCC. Native tests do not validate modem commands, filesystem power-fail safety, flash encryption or electrical behavior. Complete [the hardware checklist](../docs/HARDWARE_VALIDATION.md) before deployment.
+
+Tracking policy v1 (`include/tracking_policy.h`) adds saver and UTC-expiring live sessions to the ESP32 application. It changes sample/upload timing, not GNSS power or sleep. Complete the new checklist in `docs/HARDWARE_VALIDATION.md` before field release. Firmware advertises capability independently from its applied config version so older firmware does not expose unsupported portal controls.

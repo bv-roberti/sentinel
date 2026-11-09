@@ -24,7 +24,7 @@ jobs:
           pnpm --filter @h6/dashboard build
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
-          VITE_DEVICE_ID: ${{ vars.VITE_DEVICE_ID }}
+          VITE_LOCAL_AUTH: 'false'
           VITE_COGNITO_AUTHORITY: ${{ vars.VITE_COGNITO_AUTHORITY }}
           VITE_COGNITO_CLIENT_ID: ${{ vars.VITE_COGNITO_CLIENT_ID }}
           VITE_COGNITO_DOMAIN: ${{ vars.VITE_COGNITO_DOMAIN }}

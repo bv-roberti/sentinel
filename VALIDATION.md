@@ -41,3 +41,13 @@ The dashboard emits a Vite size warning for its approximately 1.06 MB uncompress
 Deep sleep, accelerometer hardware, OTA updates and SMS/push/email delivery remain future features. V1 provides in-dashboard theft alerts and extension seams for motion sensors and power policy.
 
 Implementation is maintained on `codex/initial-v1`; consult Git history for commit and publication status. No deployed AWS/Netlify release is claimed.
+
+## Customer portal validation — 2026-11-08
+
+- Backend: 23 pytest tests passed under local Python 3.12.14 with Moto, including single-use claims, cross-owner denial, private-field exclusion, profile validation, capability-gated tracking, fixed live expiry and saver heartbeat freshness. Ruff passed. These are not live AWS/IAM or Python 3.13 CI results.
+- Frontend: 5 Vitest tests passed. TypeScript/Vite production build passed; the existing lazy MapLibre chunk-size warning remains.
+- Browser: headless Edge/Playwright against the local Vite app with mocked API responses passed empty-account onboarding, setup-code claim/naming, safe-zone map placement/radius, saver selection, live request/acknowledgment, renaming, adding a second tag and state isolation when switching. Desktop and 390 px mobile screenshots were visually inspected; mobile had no horizontal document overflow. Escape closed the native modal; no page errors were observed. This does not establish live Cognito signup or physical GPS behavior.
+- Infrastructure: Terraform format, validate and all 3 mocked test runs passed. The provider emitted a hash_key deprecation warning. No plan against a live account or apply occurred.
+- Firmware: all 6 native tests passed, including saver cadence, live expiry, invalid-clock behavior and protection override. Hardware timing, power/runtime, persistent-config interruption and live cloud checks remain outstanding in docs/HARDWARE_VALIDATION.md.
+- Release sequence: owner reviews/applies Terraform (new owner index, routes, self-registration), waits for index activation, deploys backend/frontend, and validates the updated ESP32 firmware before release. Older firmware keeps basic protection but cannot enable tracking controls. No site was published and no physical device was flashed during this work.
+- Final ESP32 builds: both `h6` and `h6-dev` succeeded. The stock-framework `h6` release gate still deliberately fails closed on hardware; `h6-dev` is bench-only. Build success does not validate battery runtime, real modem timing, flash durability, TLS failure cases or the Nordic Mini port.

@@ -1,133 +1,118 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowDownLeft, ArrowUpRight, Battery, Bike, ChevronRight, CircleHelp, Crosshair, History, LocateFixed, LogOut, MapPin, Radio, Route, Settings2, Shield, ShieldCheck, WifiOff } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Shield, Plus, LogOut, Crosshair, Battery, MapPin } from 'lucide-react';
 import { allPages, request } from './api';
 import { auth, localAuth, login, logout, token } from './auth';
-import type { Alert, Config, Position, Status } from './types';
+import type { Alert, Config, Device, Position, Status } from './types';
 import TrackerMap from './Map';
+import { AddTracker, ModeEditor, Rename, ZoneEditor } from './Editors';
 import { tripDistance, trips } from './trips';
-
-function age(timestamp: number | null | undefined, now: number): string {
-  if (!timestamp) return 'Never';
-  const elapsed = Math.max(0, now - timestamp);
-  return elapsed < 60 ? `${elapsed}s ago` : elapsed < 3600 ? `${Math.floor(elapsed / 60)}m ago` : `${Math.floor(elapsed / 3600)}h ago`;
-}
-const date = (timestamp: number) => new Date(timestamp * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+import { age, trackerState, zoneState } from './presentation';
+const date = (t: number) => new Date(t * 1000).toLocaleString();
 
 export default function App() {
-  const [signedIn, setSignedIn] = useState(false);
-  const [authReady, setAuthReady] = useState(false);
-  const [status, setStatus] = useState<Status | null>(null);
-  const [points, setPoints] = useState<Position[]>([]);
-  const [alerts, setAlerts] = useState<Alert[]>([]);
-  const [hours, setHours] = useState(24);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [error, setError] = useState('');
-  const [connected, setConnected] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState('');
-  const [focus, setFocus] = useState(0);
-  const [revision, setRevision] = useState(0);
-  const [tab, setTab] = useState('Overview');
-  const [now, setNow] = useState(Math.floor(Date.now() / 1000));
-  const [fenceOpen, setFenceOpen] = useState(false);
-  const [radius, setRadius] = useState(200);
-  const [latitude, setLatitude] = useState('');
-  const [longitude, setLongitude] = useState('');
-
+  const [ready, setReady] = useState(false), [signedIn, setSignedIn] = useState(false);
+  const [devices, setDevices] = useState<Device[]>([]), [selected, setSelected] = useState('');
+  const [loaded, setLoaded] = useState(false), [error, setError] = useState('');
+  const [adding, setAdding] = useState(false), [revision, setRevision] = useState(0);
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    void (async () => {
       try {
         if (new URLSearchParams(location.search).has('code') && auth) {
           await auth.signinRedirectCallback(); history.replaceState({}, '', '/');
         }
         if (!cancelled) setSignedIn(Boolean(await token()));
       } catch (e) { if (!cancelled) setError((e as Error).message); }
-      finally { if (!cancelled) setAuthReady(true); }
+      finally { if (!cancelled) setReady(true); }
     })();
-    const timer = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
-    return () => { cancelled = true; clearInterval(timer); };
+    return () => { cancelled = true; };
   }, []);
   useEffect(() => {
     if (!signedIn) return;
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout>;
     const controller = new AbortController();
-    let count = 0;
+    void request<{ items: Device[] }>('', { signal: controller.signal }).then(data => {
+      setDevices(data.items); setLoaded(true); setError('');
+      setSelected(current => data.items.some(d => d.device_id === current) ? current : data.items[0]?.device_id || '');
+    }).catch(e => { if (!controller.signal.aborted) setError(e.message); });
+    return () => controller.abort();
+  }, [signedIn, revision]);
+  if (!ready) return <div className="auth-screen">Opening Sentinel…</div>;
+  if (!signedIn) return <div className="auth-screen"><div className="auth-card"><Shield size={40}/><p className="eyebrow">SENTINEL</p><h1>Your things.<br/>Within reach.</h1><p>Add your tracker, find it on the map, and set up a safe zone. One account for all your tags.</p><button className="primary" onClick={() => void login().catch(e => setError(e.message))}>Sign in or create an account</button>{error && <p className="error" role="alert">{error}</p>}<small>Have your tag’s setup code ready.</small></div></div>;
+  const current = devices.find(d => d.device_id === selected);
+  return <div className="portal">
+    <header className="portal-header"><a className="brand" href="/"><Shield/>sentinel.</a><div className="account-actions"><button className="secondary" onClick={() => setAdding(true)}><Plus size={16}/> Add tracker</button><button className="icon-button" aria-label="Sign out" onClick={() => void logout().catch(e => setError(e.message))}><LogOut size={18}/></button></div></header>
+    <main className="portal-main">
+      {localAuth && <p className="dev-label">LOCAL DEVELOPMENT</p>}
+      {error && <div className="banner error" role="alert">{error}<button onClick={() => setRevision(v => v + 1)}>Retry</button></div>}
+      {!loaded && !error && <div className="empty-state" role="status">Loading your trackers…</div>}
+      {loaded && !devices.length && <section className="welcome"><Shield size={44}/><p className="eyebrow">LET’S GET STARTED</p><h1>A little peace of mind starts here.</h1><p>Add your tag, give it a name, and check its first location. You can add more trackers whenever you need.</p><button className="primary" onClick={() => setAdding(true)}><Plus size={18}/> Add your first tracker</button><ol><li>Enter the setup code</li><li>Name your tracker</li><li>Connect and create a safe zone</li></ol></section>}
+      {current && <><div className="tracker-toolbar"><label>Your trackers<select aria-label="Your trackers" value={selected} onChange={e => setSelected(e.target.value)}>{devices.map(d => <option key={d.device_id} value={d.device_id}>{d.name || d.device_id}</option>)}</select></label><span>{devices.length} {devices.length === 1 ? 'tracker' : 'trackers'}</span></div><Tracker key={selected} device={current} renamed={name => setDevices(ds => ds.map(d => d.device_id === selected ? { ...d, name } : d))}/></>}
+    </main>
+    {adding && <AddTracker close={() => setAdding(false)} added={device => { setDevices(ds => [...ds.filter(d => d.device_id !== device.device_id), device]); setSelected(device.device_id); setLoaded(true); setAdding(false); }}/>}
+  </div>;
+}
+
+function Tracker({ device, renamed }: { device: Device; renamed: (name: string) => void }) {
+  const [status, setStatus] = useState<Status | null>(null);
+  const [points, setPoints] = useState<Position[]>([]), [alerts, setAlerts] = useState<Alert[]>([]);
+  const [hours, setHours] = useState(24), [selectedTrip, setSelectedTrip] = useState<number | null>(null);
+  const [error, setError] = useState(''), [notice, setNotice] = useState('');
+  const [connected, setConnected] = useState(false), [busy, setBusy] = useState(false), [saving, setSaving] = useState(false);
+  const [revision, setRevision] = useState(0), [focus, setFocus] = useState(0);
+  const [now, setNow] = useState(Math.floor(Date.now() / 1000));
+  const [dialog, setDialog] = useState<'zone' | 'mode' | 'rename' | null>(null);
+  useEffect(() => { const timer = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000); return () => clearInterval(timer); }, []);
+  useEffect(() => {
+    let cancelled = false; let timer: ReturnType<typeof setTimeout>; let count = 0; let controller: AbortController;
     const poll = async () => {
-      setBusy(true);
-      const timeout = setTimeout(() => controller.abort(), 25000);
+      controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 25000); setBusy(true);
       try {
-        const next = await request<Status>('status', { signal: controller.signal });
+        const next = await request<Status>('status', { signal: controller.signal }, device.device_id);
         if (cancelled) return;
         setStatus(next); setConnected(true); setError('');
         if (count % 4 === 0) {
-          const end = next.server_time, start = end - hours * 3600;
           const [route, events] = await Promise.all([
-            allPages<Position>('positions', start, end, controller.signal),
-            allPages<Alert>('alerts', end - 30 * 86400, end, controller.signal),
+            allPages<Position>('positions', next.server_time - hours * 3600, next.server_time, controller.signal, device.device_id),
+            allPages<Alert>('alerts', next.server_time - 30 * 86400, next.server_time, controller.signal, device.device_id),
           ]);
           if (!cancelled) { setPoints(route); setAlerts(events); }
         }
         count++;
-      } catch (e) {
-        if (!cancelled) { setConnected(false); setError(controller.signal.aborted ? 'Request timed out. Use Refresh to retry.' : (e as Error).message); }
-      } finally {
-        clearTimeout(timeout);
-        if (!cancelled) { setBusy(false); if (!controller.signal.aborted) timer = setTimeout(poll, 15000); }
-      }
+      } catch (e) { if (!cancelled) { setConnected(false); setError(controller.signal.aborted ? 'Connection timed out. Retrying shortly.' : (e as Error).message); } }
+      finally { clearTimeout(timeout); if (!cancelled) { setBusy(false); timer = setTimeout(poll, 15000); } }
     };
-    void poll();
-    return () => { cancelled = true; controller.abort(); clearTimeout(timer); };
-  }, [signedIn, hours, revision]);
-
+    void poll(); return () => { cancelled = true; controller?.abort(); clearTimeout(timer); };
+  }, [device.device_id, hours, revision]);
+  const config = status?.config, latest = status?.latest_position || null;
+  const pending = Boolean(config && status && status.reported_config_version < config.version);
+  const live = Boolean(config && config.live_until > now), supported = (status?.tracking_policy_version || 0) >= 1;
   const allTrips = useMemo(() => trips(points), [points]);
-  const route = selected === null ? points : allTrips[selected] || [];
-  const latest = status?.latest_position || null;
-  const online = connected && status?.online && now - (status.last_seen || 0) <= 420;
-  const config = status?.config;
-  const save = useCallback(async (update: Partial<Config>) => {
+  const route = selectedTrip === null ? [] : allTrips[selectedTrip] || [];
+  const save = async (update: Partial<Config>) => {
     if (!config) return;
     setSaving(true); setNotice('');
     try {
-      const saved = await request<Config>('config', { method: 'PUT', body: JSON.stringify({ ...config, ...update }) });
-      setStatus(s => s ? { ...s, config: saved } : s);
-      setNotice('Saved to cloud. The tracker receives this setting at its next sync.'); setFenceOpen(false); setRevision(r => r + 1);
-    } catch (e) { setError((e as Error).message); }
-    finally { setSaving(false); }
-  }, [config]);
-  const openFence = () => {
-    setLatitude(String(config?.geofence?.lat ?? latest?.lat ?? ''));
-    setLongitude(String(config?.geofence?.lon ?? latest?.lon ?? ''));
-    setRadius(config?.geofence?.radius_m ?? 200); setFenceOpen(true);
+      const next = await request<Config>('config', { method: 'PUT', body: JSON.stringify({ ...config, ...update }) }, device.device_id);
+      setStatus(s => s ? { ...s, config: next } : s); setDialog(null); setRevision(v => v + 1);
+      setNotice('Saved. The tracker will receive your changes at its next connection.');
+    } finally { setSaving(false); }
   };
-
-  if (!authReady) return <div className="auth-screen"><Shield size={40}/><p>Opening Sentinel…</p></div>;
-  if (!signedIn) return <div className="auth-screen"><div className="auth-card"><span className="brand-icon"><Shield size={27}/></span><p className="eyebrow">SENTINEL / H6</p><h1>Your bike.<br/>Within reach.</h1><p>Location, ride history, and theft protection for your HiKNiGHT H6.</p><button className="primary" onClick={() => login().catch(e => setError(e.message))}>Sign in securely <ArrowUpRight size={18}/></button>{error && <p className="error" role="alert">{error}</p>}<small>Private access · Device credentials stay on your tracker</small></div></div>;
-
-  return <div className="shell">
-    <aside className="sidebar"><a className="brand" href="/"><span className="brand-icon"><Shield size={23}/></span>sentinel<span className="brand-dot">.</span></a><p className="nav-caption">YOUR WORKSPACE</p>
-      <nav>{[{ name: 'Overview', icon: LocateFixed }, { name: 'Ride history', icon: Route }, { name: 'Protection', icon: ShieldCheck }, { name: 'Alerts', icon: Activity }].map(({ name, icon: Icon }) => <button key={name} className={tab === name ? 'nav-item active' : 'nav-item'} onClick={() => { setTab(name); document.getElementById(name === 'Overview' ? 'overview' : name === 'Ride history' ? 'rides' : name === 'Protection' ? 'protection' : 'alerts')?.scrollIntoView({ behavior: 'smooth' }); }}><Icon size={19}/>{name}{name === 'Alerts' && alerts.length > 0 && <span className="count">{alerts.length}</span>}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="device-card"><div className="device-icon"><Bike size={25}/></div><div><strong>HiKNiGHT H6</strong><small>Personal tracker</small></div><span className={`dot ${online ? 'green' : ''}`}/></div><a className="help-link" href="https://github.com/bv-roberti/sentinel#readme" target="_blank" rel="noreferrer"><CircleHelp size={17}/> Setup & documentation <ArrowUpRight size={15}/></a><button className="signout" onClick={() => void logout()}><LogOut size={16}/> Sign out</button><p className="sidebar-foot">A little more peace of mind.</p></div>
-    </aside>
-    <main id="overview"><header><div><div className="breadcrumb">WORKSPACE <ChevronRight size={12}/> H6 TRACKER</div><h1>Your bike, at a glance<span>.</span></h1><p>Every ride. Every stop. All in one place.</p></div><div className="header-status"><span className={`dot ${online ? 'green' : ''}`}/>{!connected ? 'Connection unknown' : online ? 'Tracker online' : 'Tracker offline'}<small>{localAuth ? 'LOCAL DEVELOPMENT' : 'LIVE TRACKING'}</small></div></header>
-      {error && <div className="banner error" role="alert"><WifiOff size={18}/><span>{error} {status ? 'Showing last loaded data.' : ''}</span><button onClick={() => setRevision(r => r + 1)}>Refresh</button><button onClick={() => login().catch(e => setError(e.message))}>Sign in</button></div>}
-      {notice && <div className="banner notice" role="status">{notice}<button onClick={() => setNotice('')}>Dismiss</button></div>}
-      {config && status && status.reported_config_version < config.version && <div className="banner notice" role="status">Protection settings are saved in the cloud. Waiting for the tracker to acknowledge version {config.version}.</div>}
-      <section className="metrics" aria-label="Tracker telemetry">
-        <article className="metric"><span className="metric-icon"><Activity size={19}/></span><p>Current speed</p><strong>{latest && now - latest.timestamp < 90 && online ? Math.round(latest.speed_kph) : '—'}<small>km/h</small></strong><span>{latest && now - latest.timestamp < 90 ? latest.speed_kph >= 3 ? 'Bike is moving' : 'Currently stationary' : 'Waiting for a fresh fix'}</span></article>
-        <article className="metric"><span className="metric-icon"><Battery size={20}/></span><p>Tracker battery</p><strong>{status?.battery_pct != null ? Math.round(status.battery_pct) : '—'}<small>%</small></strong><span>Estimated · tracker cell</span></article>
-        <article className="metric"><span className="metric-icon"><Radio size={19}/></span><p>GPS signal</p><strong className="text-value">{status?.gps_status === 'fix' && latest && now - latest.timestamp <= 420 ? 'Acquired' : status?.gps_status === 'searching' ? 'Searching' : 'No recent fix'}</strong><span>{latest ? `Reported accuracy ±${Math.round(latest.accuracy_m)} m` : 'Waiting for first position'}</span></article>
-        <article className="metric"><span className="metric-icon"><History size={19}/></span><p>Last contact</p><strong className="text-value">{age(status?.last_seen, now)}</strong><span>{status?.last_seen ? date(status.last_seen) : 'No device contact yet'}</span></article>
-      </section>
-      <div className="workspace-grid"><section className="map-card"><div className="section-header"><div><span className="live-dot"/> <h2>Live location</h2><span className="tag">H6</span></div><button className="text-button" disabled={busy} onClick={() => setRevision(r => r + 1)}>{busy ? 'Syncing…' : 'Refresh'} <History size={14}/></button></div><div className="map-wrap"><TrackerMap position={latest} route={route} fence={config?.geofence || null} focus={focus}/><div className="map-chip"><span className={`dot ${online ? 'green' : ''}`}/>{latest ? `Location updated ${age(latest.timestamp, now)}` : 'Waiting for your first GPS position'}</div><button className="locate-button" onClick={() => setFocus(v => v + 1)}><Crosshair size={16}/> {selected === null ? 'Locate bike' : 'Fit ride'}</button></div><div className="map-footer"><MapPin size={18}/><div><strong>{latest ? `${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)}` : 'No location yet'}</strong><span>{latest ? 'Last known GPS coordinates' : 'Connect your tracker or run the GPS simulator'}</span></div><span className="map-legend"><i/> {selected === null ? 'Recorded route' : 'Selected ride'}</span></div></section>
-        <div className="right-column"><section className="protection-card" id="protection"><div className="section-header"><h2>Theft protection</h2><Shield size={18}/></div><div className={`shield-orbit ${config?.armed ? 'armed' : ''}`}><ShieldCheck size={34}/></div><h3>{config?.armed ? 'Protection is armed' : 'Ready when you are'}</h3><p>{config?.armed ? 'Monitoring motion and your safe zone.' : 'Arm your tracker when you park your bike.'}</p><button disabled={!config || saving || !connected} className={config?.armed ? 'secondary full' : 'primary full'} onClick={() => void save({ armed: !config?.armed })}><Shield size={17}/>{saving ? 'Saving…' : config?.armed ? 'Disarm protection' : 'Arm protection'}</button><div className="protection-note"><span className="dot green"/> Cloud configuration · syncs with tracker</div></section>
-        <section className="fence-card"><div className="section-header"><h2>Safe zone</h2><button className="icon-button" aria-label="Configure geofence" disabled={!config} onClick={openFence}><Settings2 size={18}/></button></div><div className="fence-summary"><div className="fence-icon"><LocateFixed size={24}/></div><div><strong>{config?.geofence ? 'Geofence configured' : 'Create a safe zone'}</strong><span>{config?.geofence ? `${config.geofence.radius_m} m radius` : 'Know when your bike leaves'}</span></div></div><button className="text-button" disabled={!config} onClick={openFence}>{config?.geofence ? 'Edit boundary' : 'Set up geofence'} <ArrowUpRight size={15}/></button></section></div></div>
-      <div className="lower-grid"><section className="history-card" id="rides"><div className="section-header"><div><h2>Ride history</h2><span className="subtle">{allTrips.length} rides</span></div><select aria-label="History time window" value={hours} onChange={e => { setHours(Number(e.target.value)); setSelected(null); }}><option value={24}>Last 24 hours</option><option value={168}>Last 7 days</option><option value={720}>Last 30 days</option></select></div>{selected !== null && <button className="text-button reset-route" onClick={() => setSelected(null)}>Show all routes</button>}{!allTrips.length ? <div className="empty-state"><Route size={28}/><strong>No rides in this window</strong><p>Your routes will appear as your tracker records movement.</p></div> : <div className="ride-list">{allTrips.map((trip, i) => <button className={`ride ${selected === i ? 'selected' : ''}`} key={trip[0].id} onClick={() => { setSelected(i); setFocus(v => v + 1); }}><span className="ride-icon"><Bike size={21}/></span><span><strong>{date(trip[0].timestamp)}</strong><small><ArrowUpRight size={12}/>{new Date(trip[0].timestamp * 1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} <ArrowDownLeft size={12}/>{new Date(trip[trip.length - 1].timestamp * 1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</small></span><span className="ride-distance"><strong>{tripDistance(trip).toFixed(2)} km</strong><small>{Math.max(1, Math.round((trip[trip.length - 1].timestamp - trip[0].timestamp) / 60))} min · {trip.length} fixes</small></span><ChevronRight size={17}/></button>)}</div>}<div className="card-foot">History is available for 30 days. Routes are estimated from GPS fixes.</div></section>
-      <section className="alerts-card" id="alerts"><div className="section-header"><h2>Protection activity</h2><span className="tag">30 DAYS</span></div>{!alerts.length ? <div className="empty-state"><ShieldCheck size={28}/><strong>All quiet here</strong><p>Motion and geofence alerts will appear here when protection is armed.</p></div> : <div className="alert-list">{alerts.map(a => <article className="alert" key={a.id}><span className="alert-icon"><Activity size={18}/></span><div><strong>{a.types.includes('geofence') ? 'Outside safe zone' : 'Motion detected'}</strong><span>{date(a.timestamp)}</span><small>{a.position.lat.toFixed(4)}, {a.position.lon.toFixed(4)}{a.received_at - a.timestamp > 300 ? ' · delayed upload' : ''}</small></div></article>)}</div>}<div className="card-foot">Dashboard alerts · updates every 60 seconds</div></section></div>
-      <footer><span><Shield size={13}/> SENTINEL / H6 GPS TRACKER</span><span>Built for the ride. Ready for the stop.</span></footer>
-    </main>
-    {fenceOpen && <div className="modal-backdrop" onClick={() => setFenceOpen(false)}><section className="modal" role="dialog" aria-modal="true" aria-labelledby="fence-title" onClick={e => e.stopPropagation()}><h2 id="fence-title">Your bike’s safe zone</h2><p>Alerts trigger beyond the radius plus reported GPS uncertainty, while armed.</p><form onSubmit={e => { e.preventDefault(); void save({ geofence: { lat: Number(latitude), lon: Number(longitude), radius_m: radius } }); }}><label>Latitude<input autoFocus required type="number" min="-90" max="90" step="any" value={latitude} onChange={e => setLatitude(e.target.value)}/></label><label>Longitude<input required type="number" min="-180" max="180" step="any" value={longitude} onChange={e => setLongitude(e.target.value)}/></label><label>Radius (meters)<input required type="number" min="50" max="50000" value={radius} onChange={e => setRadius(Number(e.target.value))}/></label>{latest && <button type="button" className="text-button" onClick={() => { setLatitude(String(latest.lat)); setLongitude(String(latest.lon)); }}>Use last known location</button>}<div className="modal-actions"><button type="button" className="secondary" onClick={() => setFenceOpen(false)}>Cancel</button><button disabled={saving} className="primary">{saving ? 'Saving…' : 'Save safe zone'}</button></div>{config?.geofence && <button type="button" disabled={saving} className="danger-link" onClick={() => void save({ geofence: null })}>Remove geofence</button>}</form></section></div>}
-  </div>;
+  const act = (update: Partial<Config>) => void save(update).catch(e => setError(e.message));
+  return <>
+    <div className="tracker-heading"><div><h1>{device.name || device.device_id}</h1><button className="text-button" onClick={() => setDialog('rename')}>Rename tracker</button></div><span className="status-pill">{trackerState(status, connected, now)}</span></div>
+    {error && <div className="banner error" role="alert">{error}<button onClick={() => setRevision(v => v + 1)}>Retry now</button></div>}
+    {notice && <div className="banner notice" role="status">{pending ? notice : 'Changes confirmed by the tracker.'}<button onClick={() => setNotice('')}>Dismiss</button></div>}
+    {pending && <div className="banner pending" role="status">Changes pending · waiting for tracker confirmation. Allow up to 15 minutes in battery saver, or longer without coverage.</div>}
+    {status && !latest && <section className="setup-card"><h2>Let’s get {device.name || 'your tracker'} connected</h2><ol><li className="done">Tracker registered</li><li className={status.last_seen ? 'done' : ''}>{status.last_seen ? 'Connected to Sentinel' : 'Turn on your tracker and check its charge'}</li><li>Take it outside for its first GPS location</li></ol><p>This page checks automatically. You can leave and return to continue setup.</p></section>}
+    <div className="summary-strip"><div><MapPin size={18}/><span>Location<strong>{latest ? age(latest.timestamp, now) : 'Waiting for first location'}</strong></span></div><div><Battery size={18}/><span>Battery<strong>{status?.battery_pct == null ? 'Unknown' : `${Math.round(status.battery_pct)}% estimated`}</strong></span></div><div><Shield size={18}/><span>Safe zone<strong>{zoneState(latest, config?.geofence || null)}</strong></span></div></div>
+    <div className="workspace-grid"><section className="map-card"><div className="section-header"><h2>{selectedTrip === null ? 'Last known location' : 'Selected trip'}</h2><button className="text-button" disabled={busy} onClick={() => setRevision(v => v + 1)}>{busy ? 'Refreshing…' : 'Refresh saved data'}</button></div><div className="map-wrap"><TrackerMap position={latest} route={route} fence={config?.geofence || null} focus={focus}/><div className="map-chip">{latest ? `Recorded ${age(latest.timestamp, now)}` : 'Waiting for a GPS location'}</div><button className="locate-button" disabled={!latest && !route.length} onClick={() => setFocus(v => v + 1)}><Crosshair size={16}/>{selectedTrip === null ? 'Center on tracker' : 'Fit trip'}</button></div><div className="map-footer"><MapPin size={18}/><div><strong>{latest ? `${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)}` : 'No location yet'}</strong><span>{latest ? `Recorded ${date(latest.timestamp)} · accuracy ±${Math.round(latest.accuracy_m)} m` : 'Turn on your tracker and take it outside.'}</span></div></div></section>
+    <div className="right-column"><section className="control-card"><h2>Tracking</h2><h3>{live ? pending ? 'Live tracking requested' : 'Live tracking active' : config?.tracking_mode === 'saver' ? 'Battery saver' : 'Everyday'}</h3><p>{live ? `Session ends ${new Date(config!.live_until * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Then returns to ${config?.tracking_mode === 'saver' ? 'battery saver' : 'everyday'}.` : config?.tracking_mode === 'saver' ? 'Updates about every 15 minutes. Protection events can increase frequency.' : 'Updates about every 10 seconds while moving and 5 minutes when stationary.'}</p><button className="primary" disabled={!supported || saving || !connected} onClick={() => act({ live_minutes: live ? 0 : 15 })}>{live ? 'End live session' : 'Find now · 15 min live'}</button><button className="text-button" disabled={!config || !supported} onClick={() => setDialog('mode')}>Change tracking mode</button>{!supported && <small>{status?.last_seen ? 'This tracker needs a software update to change tracking modes.' : 'Connect your tracker to unlock tracking options.'}</small>}<small>Requests reach the tracker at its next connection. Update times are targets.</small></section>
+    <section className="control-card"><h2>Protection</h2><h3>{pending ? 'Protection changes pending' : config?.armed ? 'Protection on' : 'Protection off'}</h3><p>Detect movement and safe-zone departures while protection is on.</p><button className="secondary" disabled={!config || saving || !connected} onClick={() => act({ armed: !config?.armed })}>{saving ? 'Saving…' : config?.armed ? 'Turn protection off' : 'Turn protection on'}</button><small>Activity appears in this portal. Email, SMS and push delivery are not enabled.</small></section>
+    <section className="control-card"><h2>Safe zone</h2><h3>{config?.geofence?.name || (config?.geofence ? 'Safe zone' : 'Choose a safe place')}</h3><p>{config?.geofence ? `${config.geofence.radius_m} m radius · ${config.armed ? 'departure detection enabled' : 'turn protection on to detect departures'}` : 'Place a circle around home, work, or wherever your tracker should stay.'}</p><button className="secondary" disabled={!config} onClick={() => setDialog('zone')}>{config?.geofence ? 'Edit safe zone' : 'Create safe zone'}</button></section></div></div>
+    <div className="lower-grid"><section className="history-card"><div className="section-header"><h2>Trip history</h2><select aria-label="History time window" value={hours} onChange={e => { setHours(Number(e.target.value)); setSelectedTrip(null); }}><option value={24}>Last 24 hours</option><option value={168}>Last 7 days</option><option value={720}>Last 30 days</option></select></div>{selectedTrip !== null && <button className="text-button reset-route" onClick={() => { setSelectedTrip(null); setFocus(v => v + 1); }}>Back to tracker location</button>}{!allTrips.length ? <div className="empty-state"><strong>No trips yet</strong><p>Trips appear as your tracker records movement.</p></div> : <div className="ride-list">{allTrips.map((trip, i) => <button key={trip[0].id} className={`ride ${selectedTrip === i ? 'selected' : ''}`} onClick={() => { setSelectedTrip(i); setFocus(v => v + 1); }}><span><strong>{date(trip[0].timestamp)}</strong><small>{trip.length} recorded locations</small></span><span className="ride-distance">{tripDistance(trip).toFixed(2)} km</span></button>)}</div>}<p className="card-foot">30-day history. Distances are estimates; infrequent updates may not form a continuous trip.</p></section><section className="alerts-card"><div className="section-header"><h2>Protection activity</h2></div>{!alerts.length ? <div className="empty-state"><strong>No activity recorded</strong><p>Movement and departures appear here when protection is on.</p></div> : <div className="alert-list">{alerts.map(a => <article className="alert" key={a.id}><Shield size={18}/><div><strong>{a.types.includes('geofence') ? 'Outside safe zone' : 'Movement detected'}</strong><span>{date(a.timestamp)}</span>{a.received_at - a.timestamp > 300 && <small>Received later after reconnection</small>}</div></article>)}</div>}<p className="card-foot">Checks every minute while this portal is open.</p></section></div>
+    <footer>Sentinel · Your trackers, within reach.</footer>
+    {dialog === 'zone' && config && <ZoneEditor fence={config.geofence} latest={latest} close={() => setDialog(null)} save={fence => save({ geofence: fence })}/>}
+    {dialog === 'mode' && config && <ModeEditor config={config} close={() => setDialog(null)} save={save}/>}
+    {dialog === 'rename' && <Rename name={device.name || ''} close={() => setDialog(null)} save={async name => { await request('profile', { method: 'PUT', body: JSON.stringify({ name }) }, device.device_id); renamed(name); setDialog(null); }}/>}
+  </>;
 }

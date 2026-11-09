@@ -22,7 +22,6 @@ output "cognito_domain" {
 output "frontend_environment" {
   value = {
     VITE_API_URL           = aws_apigatewayv2_api.tracker.api_endpoint
-    VITE_DEVICE_ID         = "h6"
     VITE_LOCAL_AUTH        = "false"
     VITE_COGNITO_AUTHORITY = "https://${aws_cognito_user_pool.owners.endpoint}"
     VITE_COGNITO_CLIENT_ID = aws_cognito_user_pool_client.dashboard.id
