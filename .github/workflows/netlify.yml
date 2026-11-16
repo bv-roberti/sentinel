@@ -29,7 +29,7 @@ jobs:
           VITE_COGNITO_CLIENT_ID: ${{ vars.VITE_COGNITO_CLIENT_ID }}
           VITE_COGNITO_DOMAIN: ${{ vars.VITE_COGNITO_DOMAIN }}
           VITE_MAP_STYLE_URL: ${{ vars.VITE_MAP_STYLE_URL }}
-      - run: pnpm dlx netlify-cli@23.10.0 deploy --no-build --prod --dir=frontend/dist
+      - run: pnpm --package=netlify-cli@23.10.0 dlx netlify deploy --no-build --prod --dir=frontend/dist
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
