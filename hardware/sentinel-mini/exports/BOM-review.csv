@@ -1,0 +1,56 @@
+﻿Designator,Comment,Footprint,Quantity,Manufacturer Part Number,Sourcing status
+U1,nRF9151-LACA,Sentinel:Nordic_nRF9151-LAxx_LGA-80-33EP_12.1x11.1mm_P0.5mm,1,nRF9151-LACAA1A,Verify availability and land pattern
+FB1,22R@100MHz 6A,Sentinel:L_0603_1608Metric,1,BLM18SD220SN1D,Verify availability and land pattern
+C1,47uF 10V X5R,Sentinel:C_0805_2012Metric,1,GRM21BR61A476ME15L,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C2,10uF 10V X5R,Sentinel:C_0603_1608Metric,1,GRM188R61A106ME69D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C3,1uF 10V X5R,Sentinel:C_0402_1005Metric,1,GRM155R61A105KE01D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C4,4.7uF 6.3V X5R,Sentinel:C_0402_1005Metric,1,GRM155R60J475ME47D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C5,4.7uF 6.3V X5R,Sentinel:C_0402_1005Metric,1,GRM155R60J475ME47D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C6,100nF 16V X7R,Sentinel:C_0402_1005Metric,1,GRM155R71C104KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C7,100nF 16V X7R,Sentinel:C_0402_1005Metric,1,GRM155R71C104KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C8,100nF 16V X7R,Sentinel:C_0402_1005Metric,1,GRM155R71C104KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+R1,10k,Sentinel:R_0402_1005Metric,1,RC0402FR-0710KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+R2,0R,Sentinel:R_0402_1005Metric,1,RC0402JR-070RL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+J4,LTE antenna,Sentinel:U.FL_Hirose_U.FL-R-SMT-1_Vertical,1,U.FL-R-SMT-1(10),Verify availability and land pattern
+U2,MAX-M10S,Sentinel:ublox_MAX,1,MAX-M10S-00B-01,Verify availability and land pattern
+C11,1uF 10V X5R,Sentinel:C_0402_1005Metric,1,GRM155R61A105KE01D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C12,100nF 16V X7R,Sentinel:C_0402_1005Metric,1,GRM155R71C104KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+J5,GNSS passive antenna,Sentinel:U.FL_Hirose_U.FL-R-SMT-1_Vertical,1,U.FL-R-SMT-1(10),Verify availability and land pattern
+R3,0R,Sentinel:R_0402_1005Metric,1,RC0402JR-070RL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+J1,USB-C charging,Sentinel:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,1,USB4105-GF-A,Verify availability and land pattern
+R4,5.1k,Sentinel:R_0402_1005Metric,1,RC0402FR-075K1L,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+R5,5.1k,Sentinel:R_0402_1005Metric,1,RC0402FR-075K1L,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+U3,BQ24074,Sentinel:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,1,BQ24074RGTR,Verify availability and land pattern
+R6,8.87k,Sentinel:R_0402_1005Metric,1,RC0402FR-078K87L,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+R7,3.09k,Sentinel:R_0402_1005Metric,1,RC0402FR-073K09L,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+R8,100k,Sentinel:R_0402_1005Metric,1,RC0402FR-07100KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+R9,100k,Sentinel:R_0402_1005Metric,1,RC0402FR-07100KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+C15,1uF 10V X5R,Sentinel:C_0603_1608Metric,1,GRM188R61A105KA61D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C16,10uF 10V X5R,Sentinel:C_0603_1608Metric,1,GRM188R61A106ME69D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C17,10uF 10V X5R,Sentinel:C_0603_1608Metric,1,GRM188R61A106ME69D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+U4,TPS7A2030,Sentinel:SOT-23-5,1,TPS7A2030PDBVR,Verify availability and land pattern
+U5,TPS7A2030,Sentinel:SOT-23-5,1,TPS7A2030PDBVR,Verify availability and land pattern
+C18,1uF 10V X5R,Sentinel:C_0402_1005Metric,1,GRM155R61A105KE01D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C19,4.7uF 6.3V X5R,Sentinel:C_0402_1005Metric,1,GRM155R60J475ME47D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C20,1uF 10V X5R,Sentinel:C_0402_1005Metric,1,GRM155R61A105KE01D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C21,4.7uF 6.3V X5R,Sentinel:C_0402_1005Metric,1,GRM155R60J475ME47D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+R10,100k,Sentinel:R_0402_1005Metric,1,RC0402FR-07100KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+U6,TPS3808G01,Sentinel:SOT-23-6,1,TPS3808G01DBVR,Verify availability and land pattern
+R11,715k,Sentinel:R_0402_1005Metric,1,RC0402FR-07715KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+R12,100k,Sentinel:R_0402_1005Metric,1,RC0402FR-07100KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+C22,470nF 16V X7R,Sentinel:C_0603_1608Metric,1,GRM188R71C474KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+C23,100nF 16V X7R,Sentinel:C_0402_1005Metric,1,GRM155R71C104KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+R13,1M,Sentinel:R_0402_1005Metric,1,RC0402FR-071ML,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+R14,330k,Sentinel:R_0402_1005Metric,1,RC0402FR-07330KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+C24,100nF 16V X7R,Sentinel:C_0402_1005Metric,1,GRM155R71C104KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+U7,W25Q64JVSSIQ,Sentinel:SOIC-8_5.3x5.3mm_P1.27mm,1,W25Q64JVSSIQ,Verify availability and land pattern
+C25,100nF 16V X7R,Sentinel:C_0402_1005Metric,1,GRM155R71C104KA88D,"Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED"
+R15,100k,Sentinel:R_0402_1005Metric,1,RC0402FR-07100KL,Manufacturer specification verified; PCBWay stock/placement confirmation pending
+J2,Nano-SIM 1.8V,Sentinel:nanoSIM_GCT_SIM8060-6-0-14-00,1,SIM8060-6-0-14-00,Verify availability and land pattern
+D1,PESD5V0U1UL,Sentinel:D_SOD-882,1,"PESD5V0U1UL,315",Verify availability and land pattern
+D2,PESD5V0U1UL,Sentinel:D_SOD-882,1,"PESD5V0U1UL,315",Verify availability and land pattern
+D3,PESD5V0U1UL,Sentinel:D_SOD-882,1,"PESD5V0U1UL,315",Verify availability and land pattern
+D4,PESD5V0U1UL,Sentinel:D_SOD-882,1,"PESD5V0U1UL,315",Verify availability and land pattern
+D5,PESD5V0U1UL,Sentinel:D_SOD-882,1,"PESD5V0U1UL,315",Verify availability and land pattern
+D6,PESD5V0U1UL,Sentinel:D_SOD-882,1,"PESD5V0U1UL,315",Verify availability and land pattern
+D7,PESD5V0U1UL,Sentinel:D_SOD-882,1,"PESD5V0U1UL,315",Verify availability and land pattern

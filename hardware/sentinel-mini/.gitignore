@@ -1,0 +1,16 @@
+references/*.zip
+references/*.pdf
+references/*.txt
+references/nrf9151-dk/
+references/nordic-import.kicad_pcb
+cad/*-backups/
+cad/*.kicad_prl
+cad/~*
+__pycache__/
+references/java-runtime/
+references/*.jar
+references/freerouting-*.md
+references/freerouting-*.java
+
+# Local KiCad history is a separate repository.
+cad/.history/

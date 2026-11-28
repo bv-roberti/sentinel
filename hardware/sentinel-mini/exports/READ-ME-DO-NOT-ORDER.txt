@@ -1,0 +1,15 @@
+SENTINEL MINI A0 — ENGINEERING REVIEW ONLY — DO NOT ORDER
+
+30 x 40 mm, four copper layers, nominal 1.0 mm thickness.
+Order: F.Cu / In1.Cu GND / In2.Cu / B.Cu.
+Gerber X2 copper/mask/paste/silk/outline plus Excellon PTH/NPTH drill.
+Gerbers, drill and CPL share lower-left board origin; coordinates in mm.
+CPL uses KiCad rotations and bottom coordinates as viewed from TOP.
+Assembler must map rotations against package pin 1 in assembly drawings.
+DNP C9,C10,C13,C14 and bare copper test points are excluded from BOM/CPL.
+
+Not a released manufacturing package. See ../VALIDATION.md and reports.
+Passive qualification, RF stack-up/impedance, battery current margin and charger
+temperature-window correction, package verification, assembly stencil/thermal
+vias, electrical/RF review, firmware and physical tests remain required.
+See INTEGRATED_PROTOTYPE.md. No production credentials.

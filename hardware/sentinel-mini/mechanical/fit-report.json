@@ -1,0 +1,29 @@
+{
+  "status": "FIT STUDY ONLY - NOT A QUALIFIED ENCLOSURE",
+  "outer_mm": [
+    48.0,
+    70.0,
+    28.5
+  ],
+  "pcb_mm": [
+    30,
+    40,
+    1
+  ],
+  "battery_reserved_mm": [
+    32,
+    40,
+    6
+  ],
+  "battery_sku_approved": false,
+  "gnss_to_battery_envelope_clearance_mm": 10.3,
+  "gnss_to_lte_edge_gap_mm": 10,
+  "solid_validity": true,
+  "outstanding": [
+    "Battery swelling allowance from actual supplier",
+    "Real component and U.FL/cable interference",
+    "Cradle removal, harness strain relief and pack retention",
+    "Lid retention, USB plug/port seal and weatherproof mounting",
+    "RF detuning and GNSS/LTE coexistence in complete assembly"
+  ]
+}

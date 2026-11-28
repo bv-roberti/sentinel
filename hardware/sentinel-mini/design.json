@@ -1,0 +1,4272 @@
+{
+  "revision": "A0",
+  "status": "engineering-draft",
+  "board_mm": [
+    30,
+    40
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "value": "nRF9151-LACA",
+      "footprint": "Sentinel:Nordic_nRF9151-LAxx_LGA-80-33EP_12.1x11.1mm_P0.5mm",
+      "source_footprint": "Package_LGA:Nordic_nRF9151-LAxx_LGA-80-33EP_12.1x11.1mm_P0.5mm",
+      "pins": {
+        "1": "GND",
+        "2": null,
+        "3": "SWDCLK",
+        "4": "SWDIO",
+        "5": null,
+        "6": null,
+        "7": "GND",
+        "8": null,
+        "9": "NRF_RESET_N",
+        "10": "SYSTEM_ENABLE",
+        "11": null,
+        "12": null,
+        "13": "GND",
+        "14": "MODEM_VDD",
+        "15": "GND",
+        "16": "SIM_RST",
+        "17": "SIM_IO",
+        "18": "SIM_CLK",
+        "19": "SIM_1V8",
+        "20": "GND",
+        "21": null,
+        "22": null,
+        "23": null,
+        "24": "DEC0",
+        "25": "GND",
+        "26": null,
+        "27": null,
+        "28": null,
+        "29": null,
+        "30": "GND",
+        "31": null,
+        "32": null,
+        "33": null,
+        "34": "GND",
+        "35": "LTE_RF",
+        "36": "GND",
+        "37": null,
+        "38": "GND",
+        "39": "GND",
+        "40": "GND",
+        "41": "GND",
+        "42": null,
+        "43": "GND",
+        "44": null,
+        "45": null,
+        "46": "GND",
+        "47": null,
+        "48": null,
+        "49": null,
+        "50": null,
+        "51": "GND",
+        "52": null,
+        "53": null,
+        "54": null,
+        "55": "GND",
+        "56": "GPS_TX",
+        "57": "GPS_RX",
+        "58": "GPS_PPS",
+        "59": "FLASH_CS",
+        "60": "GND",
+        "61": "FLASH_CLK",
+        "62": "FLASH_MOSI",
+        "63": "FLASH_MISO",
+        "64": "GPS_ENABLE",
+        "65": "+3V0_DIG",
+        "66": "GND",
+        "67": "UART_TX",
+        "68": "UART_RX",
+        "69": "CHARGE_N",
+        "70": "USB_GOOD_N",
+        "71": "GND",
+        "72": null,
+        "73": "BAT_SENSE",
+        "74": null,
+        "75": null,
+        "76": "GND",
+        "77": null,
+        "78": null,
+        "79": null,
+        "80": null,
+        "81": null,
+        "82": null,
+        "83": null,
+        "84": null,
+        "85": null,
+        "86": null,
+        "87": null,
+        "88": null,
+        "89": null,
+        "90": null,
+        "91": null,
+        "92": null,
+        "93": null,
+        "94": null,
+        "95": null,
+        "96": null,
+        "97": null,
+        "98": null,
+        "99": null,
+        "100": null,
+        "101": null,
+        "102": null,
+        "103": null,
+        "104": null,
+        "105": "GND",
+        "106": "GND",
+        "107": "GND",
+        "108": "GND",
+        "109": "GND",
+        "110": "GND",
+        "111": "GND",
+        "112": "GND",
+        "113": "GND"
+      },
+      "xy": [
+        10,
+        12
+      ],
+      "section": "cellular",
+      "mpn": "nRF9151-LACAA1A",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {
+        "1": "power_in",
+        "7": "power_in",
+        "13": "power_in",
+        "15": "power_in",
+        "20": "power_in",
+        "25": "power_in",
+        "30": "power_in",
+        "34": "power_in",
+        "36": "power_in",
+        "38": "power_in",
+        "39": "power_in",
+        "40": "power_in",
+        "41": "power_in",
+        "43": "power_in",
+        "46": "power_in",
+        "51": "power_in",
+        "55": "power_in",
+        "60": "power_in",
+        "66": "power_in",
+        "71": "power_in",
+        "76": "power_in",
+        "105": "power_in",
+        "106": "power_in",
+        "107": "power_in",
+        "108": "power_in",
+        "109": "power_in",
+        "110": "power_in",
+        "111": "power_in",
+        "112": "power_in",
+        "113": "power_in",
+        "14": "power_in",
+        "65": "power_in",
+        "19": "power_out",
+        "24": "power_out",
+        "29": "power_out",
+        "3": "input",
+        "10": "input",
+        "56": "bidirectional",
+        "57": "bidirectional",
+        "58": "bidirectional",
+        "59": "bidirectional",
+        "61": "bidirectional",
+        "62": "bidirectional",
+        "63": "bidirectional",
+        "64": "bidirectional",
+        "67": "bidirectional",
+        "68": "bidirectional",
+        "69": "bidirectional",
+        "70": "bidirectional",
+        "73": "bidirectional"
+      },
+      "names": {
+        "1": "GND",
+        "7": "GND",
+        "13": "GND",
+        "15": "GND",
+        "20": "GND",
+        "25": "GND",
+        "30": "GND",
+        "34": "GND",
+        "36": "GND",
+        "38": "GND",
+        "39": "GND",
+        "40": "GND",
+        "41": "GND",
+        "43": "GND",
+        "46": "GND",
+        "51": "GND",
+        "55": "GND",
+        "60": "GND",
+        "66": "GND",
+        "71": "GND",
+        "76": "GND",
+        "105": "GND",
+        "106": "GND",
+        "107": "GND",
+        "108": "GND",
+        "109": "GND",
+        "110": "GND",
+        "111": "GND",
+        "112": "GND",
+        "113": "GND",
+        "2": "P0.20/AIN7",
+        "3": "SWDCLK",
+        "4": "SWDIO",
+        "5": "P0.21",
+        "6": "P0.22",
+        "8": "P0.23",
+        "9": "nRESET",
+        "10": "ENABLE",
+        "11": "P0.24",
+        "12": "P0.25",
+        "14": "VDD",
+        "16": "SIM_RST",
+        "17": "SIM_IO",
+        "18": "SIM_CLK",
+        "19": "SIM_1V8",
+        "21": "MAGPIO0",
+        "22": "MAGPIO1",
+        "23": "MAGPIO2",
+        "24": "DEC0",
+        "26": "SIM_DET_NC",
+        "27": "SDATA",
+        "28": "SCLK",
+        "29": "VIO",
+        "31": "RESERVED",
+        "32": "RESERVED",
+        "33": "RESERVED",
+        "35": "ANT",
+        "37": "AUX",
+        "42": "GPS",
+        "44": "P0.26",
+        "45": "P0.27",
+        "47": "P0.28",
+        "48": "P0.29",
+        "49": "P0.30",
+        "50": "P0.31",
+        "52": "COEX0",
+        "53": "COEX1",
+        "54": "COEX2",
+        "65": "VDD_GPIO",
+        "56": "P0.00",
+        "57": "P0.01",
+        "58": "P0.02",
+        "59": "P0.03",
+        "61": "P0.04",
+        "62": "P0.05",
+        "63": "P0.06",
+        "64": "P0.07",
+        "67": "P0.08",
+        "68": "P0.09",
+        "69": "P0.10",
+        "70": "P0.11",
+        "72": "P0.12",
+        "73": "P0.13",
+        "74": "P0.14",
+        "75": "P0.15",
+        "77": "P0.16",
+        "78": "P0.17",
+        "79": "P0.18",
+        "80": "P0.19",
+        "81": "RESERVED_NC",
+        "82": "RESERVED_NC",
+        "83": "RESERVED_NC",
+        "84": "RESERVED_NC",
+        "85": "RESERVED_NC",
+        "86": "RESERVED_NC",
+        "87": "RESERVED_NC",
+        "88": "RESERVED_NC",
+        "89": "RESERVED_NC",
+        "90": "RESERVED_NC",
+        "91": "RESERVED_NC",
+        "92": "RESERVED_NC",
+        "93": "RESERVED_NC",
+        "94": "RESERVED_NC",
+        "95": "RESERVED_NC",
+        "96": "RESERVED_NC",
+        "97": "RESERVED_NC",
+        "98": "RESERVED_NC",
+        "99": "RESERVED_NC",
+        "100": "RESERVED_NC",
+        "101": "RESERVED_NC",
+        "102": "RESERVED_NC",
+        "103": "RESERVED_NC",
+        "104": "RESERVED_NC"
+      },
+      "uuid": "2598a4bf-dcba-5251-974f-fc69fc489fac",
+      "sch_height": 147.32,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          71.12,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          68.58,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          66.04,
+          true
+        ],
+        [
+          "4",
+          -17.78,
+          63.5,
+          true
+        ],
+        [
+          "5",
+          -17.78,
+          60.96,
+          true
+        ],
+        [
+          "6",
+          -17.78,
+          58.42,
+          true
+        ],
+        [
+          "7",
+          -17.78,
+          55.88,
+          true
+        ],
+        [
+          "8",
+          -17.78,
+          53.34,
+          true
+        ],
+        [
+          "9",
+          -17.78,
+          50.8,
+          true
+        ],
+        [
+          "10",
+          -17.78,
+          48.26,
+          true
+        ],
+        [
+          "11",
+          -17.78,
+          45.72,
+          true
+        ],
+        [
+          "12",
+          -17.78,
+          43.18,
+          true
+        ],
+        [
+          "13",
+          -17.78,
+          40.64,
+          true
+        ],
+        [
+          "14",
+          -17.78,
+          38.1,
+          true
+        ],
+        [
+          "15",
+          -17.78,
+          35.56,
+          true
+        ],
+        [
+          "16",
+          -17.78,
+          33.02,
+          true
+        ],
+        [
+          "17",
+          -17.78,
+          30.48,
+          true
+        ],
+        [
+          "18",
+          -17.78,
+          27.94,
+          true
+        ],
+        [
+          "19",
+          -17.78,
+          25.4,
+          true
+        ],
+        [
+          "20",
+          -17.78,
+          22.86,
+          true
+        ],
+        [
+          "21",
+          -17.78,
+          20.32,
+          true
+        ],
+        [
+          "22",
+          -17.78,
+          17.78,
+          true
+        ],
+        [
+          "23",
+          -17.78,
+          15.24,
+          true
+        ],
+        [
+          "24",
+          -17.78,
+          12.7,
+          true
+        ],
+        [
+          "25",
+          -17.78,
+          10.16,
+          true
+        ],
+        [
+          "26",
+          -17.78,
+          7.62,
+          true
+        ],
+        [
+          "27",
+          -17.78,
+          5.08,
+          true
+        ],
+        [
+          "28",
+          -17.78,
+          2.54,
+          true
+        ],
+        [
+          "29",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "30",
+          -17.78,
+          -2.54,
+          true
+        ],
+        [
+          "31",
+          -17.78,
+          -5.08,
+          true
+        ],
+        [
+          "32",
+          -17.78,
+          -7.62,
+          true
+        ],
+        [
+          "33",
+          -17.78,
+          -10.16,
+          true
+        ],
+        [
+          "34",
+          -17.78,
+          -12.7,
+          true
+        ],
+        [
+          "35",
+          -17.78,
+          -15.24,
+          true
+        ],
+        [
+          "36",
+          -17.78,
+          -17.78,
+          true
+        ],
+        [
+          "37",
+          -17.78,
+          -20.32,
+          true
+        ],
+        [
+          "38",
+          -17.78,
+          -22.86,
+          true
+        ],
+        [
+          "39",
+          -17.78,
+          -25.4,
+          true
+        ],
+        [
+          "40",
+          -17.78,
+          -27.94,
+          true
+        ],
+        [
+          "41",
+          -17.78,
+          -30.48,
+          true
+        ],
+        [
+          "42",
+          -17.78,
+          -33.02,
+          true
+        ],
+        [
+          "43",
+          -17.78,
+          -35.56,
+          true
+        ],
+        [
+          "44",
+          -17.78,
+          -38.1,
+          true
+        ],
+        [
+          "45",
+          -17.78,
+          -40.64,
+          true
+        ],
+        [
+          "46",
+          -17.78,
+          -43.18,
+          true
+        ],
+        [
+          "47",
+          -17.78,
+          -45.72,
+          true
+        ],
+        [
+          "48",
+          -17.78,
+          -48.26,
+          true
+        ],
+        [
+          "49",
+          -17.78,
+          -50.8,
+          true
+        ],
+        [
+          "50",
+          -17.78,
+          -53.34,
+          true
+        ],
+        [
+          "51",
+          -17.78,
+          -55.88,
+          true
+        ],
+        [
+          "52",
+          -17.78,
+          -58.42,
+          true
+        ],
+        [
+          "53",
+          -17.78,
+          -60.96,
+          true
+        ],
+        [
+          "54",
+          -17.78,
+          -63.5,
+          true
+        ],
+        [
+          "55",
+          -17.78,
+          -66.04,
+          true
+        ],
+        [
+          "56",
+          -17.78,
+          -68.58,
+          true
+        ],
+        [
+          "57",
+          -17.78,
+          -71.12,
+          true
+        ],
+        [
+          "58",
+          17.78,
+          71.12,
+          false
+        ],
+        [
+          "59",
+          17.78,
+          68.58,
+          false
+        ],
+        [
+          "60",
+          17.78,
+          66.04,
+          false
+        ],
+        [
+          "61",
+          17.78,
+          63.5,
+          false
+        ],
+        [
+          "62",
+          17.78,
+          60.96,
+          false
+        ],
+        [
+          "63",
+          17.78,
+          58.42,
+          false
+        ],
+        [
+          "64",
+          17.78,
+          55.88,
+          false
+        ],
+        [
+          "65",
+          17.78,
+          53.34,
+          false
+        ],
+        [
+          "66",
+          17.78,
+          50.8,
+          false
+        ],
+        [
+          "67",
+          17.78,
+          48.26,
+          false
+        ],
+        [
+          "68",
+          17.78,
+          45.72,
+          false
+        ],
+        [
+          "69",
+          17.78,
+          43.18,
+          false
+        ],
+        [
+          "70",
+          17.78,
+          40.64,
+          false
+        ],
+        [
+          "71",
+          17.78,
+          38.1,
+          false
+        ],
+        [
+          "72",
+          17.78,
+          35.56,
+          false
+        ],
+        [
+          "73",
+          17.78,
+          33.02,
+          false
+        ],
+        [
+          "74",
+          17.78,
+          30.48,
+          false
+        ],
+        [
+          "75",
+          17.78,
+          27.94,
+          false
+        ],
+        [
+          "76",
+          17.78,
+          25.4,
+          false
+        ],
+        [
+          "77",
+          17.78,
+          22.86,
+          false
+        ],
+        [
+          "78",
+          17.78,
+          20.32,
+          false
+        ],
+        [
+          "79",
+          17.78,
+          17.78,
+          false
+        ],
+        [
+          "80",
+          17.78,
+          15.24,
+          false
+        ],
+        [
+          "81",
+          17.78,
+          12.7,
+          false
+        ],
+        [
+          "82",
+          17.78,
+          10.16,
+          false
+        ],
+        [
+          "83",
+          17.78,
+          7.62,
+          false
+        ],
+        [
+          "84",
+          17.78,
+          5.08,
+          false
+        ],
+        [
+          "85",
+          17.78,
+          2.54,
+          false
+        ],
+        [
+          "86",
+          17.78,
+          0.0,
+          false
+        ],
+        [
+          "87",
+          17.78,
+          -2.54,
+          false
+        ],
+        [
+          "88",
+          17.78,
+          -5.08,
+          false
+        ],
+        [
+          "89",
+          17.78,
+          -7.62,
+          false
+        ],
+        [
+          "90",
+          17.78,
+          -10.16,
+          false
+        ],
+        [
+          "91",
+          17.78,
+          -12.7,
+          false
+        ],
+        [
+          "92",
+          17.78,
+          -15.24,
+          false
+        ],
+        [
+          "93",
+          17.78,
+          -17.78,
+          false
+        ],
+        [
+          "94",
+          17.78,
+          -20.32,
+          false
+        ],
+        [
+          "95",
+          17.78,
+          -22.86,
+          false
+        ],
+        [
+          "96",
+          17.78,
+          -25.4,
+          false
+        ],
+        [
+          "97",
+          17.78,
+          -27.94,
+          false
+        ],
+        [
+          "98",
+          17.78,
+          -30.48,
+          false
+        ],
+        [
+          "99",
+          17.78,
+          -33.02,
+          false
+        ],
+        [
+          "100",
+          17.78,
+          -35.56,
+          false
+        ],
+        [
+          "101",
+          17.78,
+          -38.1,
+          false
+        ],
+        [
+          "102",
+          17.78,
+          -40.64,
+          false
+        ],
+        [
+          "103",
+          17.78,
+          -43.18,
+          false
+        ],
+        [
+          "104",
+          17.78,
+          -45.72,
+          false
+        ],
+        [
+          "105",
+          17.78,
+          -48.26,
+          false
+        ],
+        [
+          "106",
+          17.78,
+          -50.8,
+          false
+        ],
+        [
+          "107",
+          17.78,
+          -53.34,
+          false
+        ],
+        [
+          "108",
+          17.78,
+          -55.88,
+          false
+        ],
+        [
+          "109",
+          17.78,
+          -58.42,
+          false
+        ],
+        [
+          "110",
+          17.78,
+          -60.96,
+          false
+        ],
+        [
+          "111",
+          17.78,
+          -63.5,
+          false
+        ],
+        [
+          "112",
+          17.78,
+          -66.04,
+          false
+        ],
+        [
+          "113",
+          17.78,
+          -68.58,
+          false
+        ]
+      ],
+      "sheet": "cellular"
+    },
+    {
+      "ref": "FB1",
+      "value": "22R@100MHz 6A",
+      "footprint": "Sentinel:L_0603_1608Metric",
+      "source_footprint": "Inductor_SMD:L_0603_1608Metric",
+      "pins": {
+        "1": "SYS",
+        "2": "MODEM_VDD"
+      },
+      "xy": [
+        2.5,
+        16.5
+      ],
+      "section": "cellular",
+      "mpn": "BLM18SD220SN1D",
+      "angle": 90,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "ab34966a-0f9a-5e31-a950-6290f3b8f283",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular"
+    },
+    {
+      "ref": "C1",
+      "value": "47uF 10V X5R",
+      "footprint": "Sentinel:C_0805_2012Metric",
+      "source_footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "MODEM_VDD",
+        "2": "GND"
+      },
+      "xy": [
+        2,
+        12.5
+      ],
+      "section": "cellular",
+      "mpn": "GRM21BR61A476ME15L",
+      "angle": 90,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "0e413c17-c67d-5d5c-a813-4303d2f2cbda",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM21BR61A476ME15L"
+    },
+    {
+      "ref": "C2",
+      "value": "10uF 10V X5R",
+      "footprint": "Sentinel:C_0603_1608Metric",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "MODEM_VDD",
+        "2": "GND"
+      },
+      "xy": [
+        2,
+        9
+      ],
+      "section": "cellular",
+      "mpn": "GRM188R61A106ME69D",
+      "angle": 90,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "36d2dc2e-dd78-5d1a-a271-e21abb9a6e97",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM188R61A106ME69D"
+    },
+    {
+      "ref": "C3",
+      "value": "1uF 10V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "xy": [
+        2,
+        19
+      ],
+      "section": "cellular",
+      "mpn": "GRM155R61A105KE01D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "557bc154-b8f9-54f7-94aa-5461f6a978ae",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R61A105KE01D"
+    },
+    {
+      "ref": "C4",
+      "value": "4.7uF 6.3V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "DEC0",
+        "2": "GND"
+      },
+      "xy": [
+        6.5,
+        19
+      ],
+      "section": "cellular",
+      "mpn": "GRM155R60J475ME47D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "307d5030-fd2c-53d6-b8a9-49478008df55",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J475ME47D"
+    },
+    {
+      "ref": "C5",
+      "value": "4.7uF 6.3V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "+3V0_DIG",
+        "2": "GND"
+      },
+      "xy": [
+        13,
+        4
+      ],
+      "section": "cellular",
+      "mpn": "GRM155R60J475ME47D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "10d2a156-06bd-5a0d-aee9-49eb79feeedb",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J475ME47D"
+    },
+    {
+      "ref": "C6",
+      "value": "100nF 16V X7R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "+3V0_DIG",
+        "2": "GND"
+      },
+      "xy": [
+        16,
+        4
+      ],
+      "section": "cellular",
+      "mpn": "GRM155R71C104KA88D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "e6b06c74-f0eb-5692-b73c-d7f04a2aa2f2",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88D"
+    },
+    {
+      "ref": "C7",
+      "value": "100nF 16V X7R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "SYSTEM_ENABLE",
+        "2": "GND"
+      },
+      "xy": [
+        2,
+        6
+      ],
+      "section": "cellular",
+      "mpn": "GRM155R71C104KA88D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "6063c28d-a8d8-5ee7-a092-3abc8daff6be",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88D"
+    },
+    {
+      "ref": "C8",
+      "value": "100nF 16V X7R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "SIM_1V8",
+        "2": "GND"
+      },
+      "xy": [
+        4,
+        20.5
+      ],
+      "section": "cellular",
+      "mpn": "GRM155R71C104KA88D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "6d7ebce8-ab28-5f42-b88c-5d036e72ab78",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88D"
+    },
+    {
+      "ref": "R1",
+      "value": "10k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "MODEM_VDD",
+        "2": "SYSTEM_ENABLE"
+      },
+      "xy": [
+        2,
+        4
+      ],
+      "section": "cellular",
+      "mpn": "RC0402FR-0710KL",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "fb998140-eb98-5a52-a2cb-562430a0810f",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0710KL"
+    },
+    {
+      "ref": "R2",
+      "value": "0R",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "LTE_RF",
+        "2": "LTE_ANT"
+      },
+      "xy": [
+        13.5,
+        19
+      ],
+      "section": "cellular",
+      "mpn": "RC0402JR-070RL",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "2846be1d-1e33-5b3a-adaa-da7f117ce84b",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402JR-070RL"
+    },
+    {
+      "ref": "C9",
+      "value": "DNP tuning",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "LTE_RF",
+        "2": "GND"
+      },
+      "xy": [
+        11,
+        19
+      ],
+      "section": "cellular",
+      "mpn": "",
+      "angle": 0,
+      "side": "F",
+      "dnp": true,
+      "types": {},
+      "names": {},
+      "uuid": "fb72ef71-f474-59ec-a6b9-d1fdf0720154",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular"
+    },
+    {
+      "ref": "C10",
+      "value": "DNP tuning",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "LTE_ANT",
+        "2": "GND"
+      },
+      "xy": [
+        15,
+        21
+      ],
+      "section": "cellular",
+      "mpn": "",
+      "angle": 0,
+      "side": "F",
+      "dnp": true,
+      "types": {},
+      "names": {},
+      "uuid": "30379993-c242-5a63-a114-df6526a37730",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular"
+    },
+    {
+      "ref": "J4",
+      "value": "LTE antenna",
+      "footprint": "Sentinel:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+      "source_footprint": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+      "pins": {
+        "1": "LTE_ANT",
+        "2": "GND"
+      },
+      "xy": [
+        18.5,
+        20.5
+      ],
+      "section": "cellular",
+      "mpn": "U.FL-R-SMT-1(10)",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "fb744e76-7071-5fca-9e99-ec9491626839",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "cellular"
+    },
+    {
+      "ref": "U2",
+      "value": "MAX-M10S",
+      "footprint": "Sentinel:ublox_MAX",
+      "source_footprint": "RF_GPS:ublox_MAX",
+      "pins": {
+        "1": "GND",
+        "2": "GPS_TX",
+        "3": "GPS_RX",
+        "4": "GPS_PPS",
+        "5": null,
+        "6": null,
+        "7": "+3V0_GNSS",
+        "8": "+3V0_GNSS",
+        "9": null,
+        "10": "GND",
+        "11": "GNSS_RF",
+        "12": "GND",
+        "13": null,
+        "14": null,
+        "15": null,
+        "16": null,
+        "17": null,
+        "18": null
+      },
+      "xy": [
+        23,
+        29
+      ],
+      "section": "gnss",
+      "mpn": "MAX-M10S-00B-01",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {
+        "1": "power_in",
+        "7": "power_in",
+        "8": "power_in",
+        "10": "power_in",
+        "12": "power_in",
+        "2": "output",
+        "3": "input",
+        "4": "output",
+        "14": "power_out"
+      },
+      "names": {
+        "1": "GND",
+        "2": "TXD",
+        "3": "RXD",
+        "4": "TIMEPULSE",
+        "5": "EXTINT",
+        "6": "V_BCKP",
+        "7": "V_IO",
+        "8": "VCC",
+        "9": "RESET_N",
+        "10": "GND",
+        "11": "RF_IN",
+        "12": "GND",
+        "13": "LNA_EN",
+        "14": "VCC_RF",
+        "15": "VIO_SEL",
+        "16": "SDA",
+        "17": "SCL",
+        "18": "SAFEBOOT_N"
+      },
+      "uuid": "0effb3ab-3f76-55e3-ab60-982c62e5f2dd",
+      "sch_height": 25.4,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          10.16,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          7.62,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          5.08,
+          true
+        ],
+        [
+          "4",
+          -17.78,
+          2.54,
+          true
+        ],
+        [
+          "5",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "6",
+          -17.78,
+          -2.54,
+          true
+        ],
+        [
+          "7",
+          -17.78,
+          -5.08,
+          true
+        ],
+        [
+          "8",
+          -17.78,
+          -7.62,
+          true
+        ],
+        [
+          "9",
+          -17.78,
+          -10.16,
+          true
+        ],
+        [
+          "10",
+          17.78,
+          10.16,
+          false
+        ],
+        [
+          "11",
+          17.78,
+          7.62,
+          false
+        ],
+        [
+          "12",
+          17.78,
+          5.08,
+          false
+        ],
+        [
+          "13",
+          17.78,
+          2.54,
+          false
+        ],
+        [
+          "14",
+          17.78,
+          0.0,
+          false
+        ],
+        [
+          "15",
+          17.78,
+          -2.54,
+          false
+        ],
+        [
+          "16",
+          17.78,
+          -5.08,
+          false
+        ],
+        [
+          "17",
+          17.78,
+          -7.62,
+          false
+        ],
+        [
+          "18",
+          17.78,
+          -10.16,
+          false
+        ]
+      ],
+      "sheet": "gnss"
+    },
+    {
+      "ref": "C11",
+      "value": "1uF 10V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "+3V0_GNSS",
+        "2": "GND"
+      },
+      "xy": [
+        16,
+        29
+      ],
+      "section": "gnss",
+      "mpn": "GRM155R61A105KE01D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "e0fa2af1-80bf-5719-8f6c-a6cd01d0ed10",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R61A105KE01D"
+    },
+    {
+      "ref": "C12",
+      "value": "100nF 16V X7R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "+3V0_GNSS",
+        "2": "GND"
+      },
+      "xy": [
+        16,
+        30.5
+      ],
+      "section": "gnss",
+      "mpn": "GRM155R71C104KA88D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "e3be12d0-990b-5bbc-8abc-2412edebc331",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88D"
+    },
+    {
+      "ref": "J5",
+      "value": "GNSS passive antenna",
+      "footprint": "Sentinel:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+      "source_footprint": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+      "pins": {
+        "1": "GNSS_ANT",
+        "2": "GND"
+      },
+      "xy": [
+        27,
+        37.7
+      ],
+      "section": "gnss",
+      "mpn": "U.FL-R-SMT-1(10)",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "a7fef921-48fb-58cd-a4f3-16dff715b4b2",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss"
+    },
+    {
+      "ref": "R3",
+      "value": "0R",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "GNSS_ANT",
+        "2": "GNSS_RF"
+      },
+      "xy": [
+        23,
+        36.5
+      ],
+      "section": "gnss",
+      "mpn": "RC0402JR-070RL",
+      "angle": 90,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "a1a6ffb1-3a24-547c-b070-d4b8445e68a7",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402JR-070RL"
+    },
+    {
+      "ref": "C13",
+      "value": "DNP tuning",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "GNSS_ANT",
+        "2": "GND"
+      },
+      "xy": [
+        21,
+        35
+      ],
+      "section": "gnss",
+      "mpn": "",
+      "angle": 0,
+      "side": "F",
+      "dnp": true,
+      "types": {},
+      "names": {},
+      "uuid": "7fdcefde-ef9b-5873-b826-f5659c3434a8",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss"
+    },
+    {
+      "ref": "C14",
+      "value": "DNP tuning",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "GNSS_RF",
+        "2": "GND"
+      },
+      "xy": [
+        24,
+        35
+      ],
+      "section": "gnss",
+      "mpn": "",
+      "angle": 0,
+      "side": "F",
+      "dnp": true,
+      "types": {},
+      "names": {},
+      "uuid": "3be2c2c6-9f54-521c-9f86-382a8fc894e8",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss"
+    },
+    {
+      "ref": "J1",
+      "value": "USB-C charging",
+      "footprint": "Sentinel:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "source_footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "pins": {
+        "A1": "GND",
+        "A12": "GND",
+        "A4": "VBUS",
+        "A5": "CC1",
+        "A6": null,
+        "A7": null,
+        "A8": null,
+        "A9": "VBUS",
+        "B1": "GND",
+        "B12": "GND",
+        "B4": "VBUS",
+        "B5": "CC2",
+        "B6": null,
+        "B7": null,
+        "B8": null,
+        "B9": "VBUS",
+        "SH": "GND"
+      },
+      "xy": [
+        7,
+        37.2
+      ],
+      "section": "power",
+      "mpn": "USB4105-GF-A",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "93d5e251-4ee2-5fd3-8eba-529fdccf3496",
+      "sch_height": 25.4,
+      "sch_pins": [
+        [
+          "A1",
+          -17.78,
+          10.16,
+          true
+        ],
+        [
+          "A12",
+          -17.78,
+          7.62,
+          true
+        ],
+        [
+          "A4",
+          -17.78,
+          5.08,
+          true
+        ],
+        [
+          "A5",
+          -17.78,
+          2.54,
+          true
+        ],
+        [
+          "A6",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "A7",
+          -17.78,
+          -2.54,
+          true
+        ],
+        [
+          "A8",
+          -17.78,
+          -5.08,
+          true
+        ],
+        [
+          "A9",
+          -17.78,
+          -7.62,
+          true
+        ],
+        [
+          "B1",
+          -17.78,
+          -10.16,
+          true
+        ],
+        [
+          "B12",
+          17.78,
+          10.16,
+          false
+        ],
+        [
+          "B4",
+          17.78,
+          7.62,
+          false
+        ],
+        [
+          "B5",
+          17.78,
+          5.08,
+          false
+        ],
+        [
+          "B6",
+          17.78,
+          2.54,
+          false
+        ],
+        [
+          "B7",
+          17.78,
+          0.0,
+          false
+        ],
+        [
+          "B8",
+          17.78,
+          -2.54,
+          false
+        ],
+        [
+          "B9",
+          17.78,
+          -5.08,
+          false
+        ],
+        [
+          "SH",
+          17.78,
+          -7.62,
+          false
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "R4",
+      "value": "5.1k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "CC1",
+        "2": "GND"
+      },
+      "xy": [
+        4,
+        31.5
+      ],
+      "section": "power",
+      "mpn": "RC0402FR-075K1L",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "6a7446ff-9748-5ff5-b8b1-54e27df3671f",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-075K1L"
+    },
+    {
+      "ref": "R5",
+      "value": "5.1k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "CC2",
+        "2": "GND"
+      },
+      "xy": [
+        6,
+        31.5
+      ],
+      "section": "power",
+      "mpn": "RC0402FR-075K1L",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "54ed45ea-b150-5cbc-9d09-e9ab09790057",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-075K1L"
+    },
+    {
+      "ref": "U3",
+      "value": "BQ24074",
+      "footprint": "Sentinel:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+      "source_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+      "pins": {
+        "1": "BAT_NTC",
+        "2": "BAT",
+        "3": "BAT",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "USB_GOOD_N",
+        "8": "GND",
+        "9": "CHARGE_N",
+        "10": "SYS",
+        "11": "SYS",
+        "12": "CHG_ILIM",
+        "13": "VBUS",
+        "14": null,
+        "15": null,
+        "16": "CHG_ISET",
+        "17": "GND"
+      },
+      "xy": [
+        7,
+        27.5
+      ],
+      "section": "power",
+      "mpn": "BQ24074RGTR",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {
+        "13": "power_in",
+        "10": "power_out",
+        "11": "passive",
+        "8": "power_in",
+        "17": "power_in",
+        "7": "open_collector",
+        "9": "open_collector"
+      },
+      "names": {
+        "1": "TS",
+        "2": "BAT",
+        "3": "BAT",
+        "4": "CE_N",
+        "5": "EN2",
+        "6": "EN1",
+        "7": "PGOOD_N",
+        "8": "VSS",
+        "9": "CHG_N",
+        "10": "OUT",
+        "11": "OUT",
+        "12": "ILIM",
+        "13": "IN",
+        "14": "TMR",
+        "15": "ITERM",
+        "16": "ISET",
+        "17": "EP"
+      },
+      "uuid": "da8cc6f7-3c5f-5ecc-ac91-dce2bd6f170a",
+      "sch_height": 25.4,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          10.16,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          7.62,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          5.08,
+          true
+        ],
+        [
+          "4",
+          -17.78,
+          2.54,
+          true
+        ],
+        [
+          "5",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "6",
+          -17.78,
+          -2.54,
+          true
+        ],
+        [
+          "7",
+          -17.78,
+          -5.08,
+          true
+        ],
+        [
+          "8",
+          -17.78,
+          -7.62,
+          true
+        ],
+        [
+          "9",
+          -17.78,
+          -10.16,
+          true
+        ],
+        [
+          "10",
+          17.78,
+          10.16,
+          false
+        ],
+        [
+          "11",
+          17.78,
+          7.62,
+          false
+        ],
+        [
+          "12",
+          17.78,
+          5.08,
+          false
+        ],
+        [
+          "13",
+          17.78,
+          2.54,
+          false
+        ],
+        [
+          "14",
+          17.78,
+          0.0,
+          false
+        ],
+        [
+          "15",
+          17.78,
+          -2.54,
+          false
+        ],
+        [
+          "16",
+          17.78,
+          -5.08,
+          false
+        ],
+        [
+          "17",
+          17.78,
+          -7.62,
+          false
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "R6",
+      "value": "8.87k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "CHG_ISET",
+        "2": "GND"
+      },
+      "xy": [
+        4,
+        30
+      ],
+      "section": "power",
+      "mpn": "RC0402FR-078K87L",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "ca57d499-385b-5457-8549-712e6c9882e9",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-078K87L"
+    },
+    {
+      "ref": "R7",
+      "value": "3.09k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "CHG_ILIM",
+        "2": "GND"
+      },
+      "xy": [
+        10,
+        30
+      ],
+      "section": "power",
+      "mpn": "RC0402FR-073K09L",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "e0e7064c-adf0-567c-a66b-3c4224b1a67f",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-073K09L"
+    },
+    {
+      "ref": "R8",
+      "value": "100k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "CHARGE_N",
+        "2": "+3V0_DIG"
+      },
+      "xy": [
+        11,
+        27
+      ],
+      "section": "power",
+      "mpn": "RC0402FR-07100KL",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "ddd5993f-ea9d-5b5e-9227-d1c093f9015a",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL"
+    },
+    {
+      "ref": "R9",
+      "value": "100k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "USB_GOOD_N",
+        "2": "+3V0_DIG"
+      },
+      "xy": [
+        11,
+        25.5
+      ],
+      "section": "power",
+      "mpn": "RC0402FR-07100KL",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "1a469a7b-3b2d-55f1-b876-38101ff3d3cd",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL"
+    },
+    {
+      "ref": "C15",
+      "value": "1uF 10V X5R",
+      "footprint": "Sentinel:C_0603_1608Metric",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "xy": [
+        9,
+        21.5
+      ],
+      "section": "power",
+      "mpn": "GRM188R61A105KA61D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "85feb0bd-438f-5048-963e-fd90c13335bd",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM188R61A105KA61D"
+    },
+    {
+      "ref": "C16",
+      "value": "10uF 10V X5R",
+      "footprint": "Sentinel:C_0603_1608Metric",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "xy": [
+        7,
+        23.5
+      ],
+      "section": "power",
+      "mpn": "GRM188R61A106ME69D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "9c19ff79-9cd2-5464-b56e-2e9e1583ff6d",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM188R61A106ME69D"
+    },
+    {
+      "ref": "C17",
+      "value": "10uF 10V X5R",
+      "footprint": "Sentinel:C_0603_1608Metric",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "BAT",
+        "2": "GND"
+      },
+      "xy": [
+        3,
+        26
+      ],
+      "section": "power",
+      "mpn": "GRM188R61A106ME69D",
+      "angle": 90,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "9ef68640-2d49-5043-b1a6-30fc4049f944",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM188R61A106ME69D"
+    },
+    {
+      "ref": "TP1",
+      "value": "BAT",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "BAT"
+      },
+      "xy": [
+        14,
+        38
+      ],
+      "section": "power",
+      "mpn": "",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "e5e98056-6397-5e51-816b-6892f59fdcab",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "TP2",
+      "value": "BAT_NTC",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "BAT_NTC"
+      },
+      "xy": [
+        16,
+        38
+      ],
+      "section": "power",
+      "mpn": "",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "ecd77cf9-c451-527d-a7d6-201e6954b815",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "TP3",
+      "value": "GND",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "GND"
+      },
+      "xy": [
+        18,
+        38
+      ],
+      "section": "power",
+      "mpn": "",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "86eed857-6d49-52bf-9229-ecc6dccd6bb5",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "U4",
+      "value": "TPS7A2030",
+      "footprint": "Sentinel:SOT-23-5",
+      "source_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": "SYS",
+        "2": "GND",
+        "3": "SYSTEM_ENABLE",
+        "4": null,
+        "5": "+3V0_DIG"
+      },
+      "xy": [
+        14,
+        25
+      ],
+      "section": "power",
+      "mpn": "TPS7A2030PDBVR",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "input",
+        "5": "power_out"
+      },
+      "names": {
+        "1": "IN",
+        "2": "GND",
+        "3": "EN",
+        "4": "NC",
+        "5": "OUT"
+      },
+      "uuid": "ececcee2-d684-597b-8960-d1561b156de5",
+      "sch_height": 10.16,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          2.54,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          -2.54,
+          true
+        ],
+        [
+          "4",
+          17.78,
+          2.54,
+          false
+        ],
+        [
+          "5",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "U5",
+      "value": "TPS7A2030",
+      "footprint": "Sentinel:SOT-23-5",
+      "source_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": "SYS",
+        "2": "GND",
+        "3": "GPS_ENABLE",
+        "4": null,
+        "5": "+3V0_GNSS"
+      },
+      "xy": [
+        15,
+        33
+      ],
+      "section": "gnss",
+      "mpn": "TPS7A2030PDBVR",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "input",
+        "5": "power_out"
+      },
+      "names": {
+        "1": "IN",
+        "2": "GND",
+        "3": "EN",
+        "4": "NC",
+        "5": "OUT"
+      },
+      "uuid": "a20457b3-61da-5940-9935-d9b07ac08ac2",
+      "sch_height": 10.16,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          2.54,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          -2.54,
+          true
+        ],
+        [
+          "4",
+          17.78,
+          2.54,
+          false
+        ],
+        [
+          "5",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss"
+    },
+    {
+      "ref": "C18",
+      "value": "1uF 10V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "xy": [
+        13,
+        22.5
+      ],
+      "section": "power",
+      "mpn": "GRM155R61A105KE01D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "3007b70e-fef6-5918-abb7-0e4c82ec6a41",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R61A105KE01D"
+    },
+    {
+      "ref": "C19",
+      "value": "4.7uF 6.3V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "+3V0_DIG",
+        "2": "GND"
+      },
+      "xy": [
+        13,
+        28
+      ],
+      "section": "power",
+      "mpn": "GRM155R60J475ME47D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "03bcdccf-fa5f-5d0a-bf94-bd2c9d17fd40",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J475ME47D"
+    },
+    {
+      "ref": "C20",
+      "value": "1uF 10V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "xy": [
+        13,
+        31
+      ],
+      "section": "gnss",
+      "mpn": "GRM155R61A105KE01D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "071cd5c9-e86a-537c-a22d-c59d2e9598ba",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R61A105KE01D"
+    },
+    {
+      "ref": "C21",
+      "value": "4.7uF 6.3V X5R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "+3V0_GNSS",
+        "2": "GND"
+      },
+      "xy": [
+        16,
+        36
+      ],
+      "section": "gnss",
+      "mpn": "GRM155R60J475ME47D",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "65f897b7-4be8-5d02-a382-eaacc1e186f9",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J475ME47D"
+    },
+    {
+      "ref": "R10",
+      "value": "100k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "GPS_ENABLE",
+        "2": "GND"
+      },
+      "xy": [
+        14,
+        35.5
+      ],
+      "section": "gnss",
+      "mpn": "RC0402FR-07100KL",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "0359bb30-5a22-5a92-86cb-529d45a866b3",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "gnss",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL"
+    },
+    {
+      "ref": "U6",
+      "value": "TPS3808G01",
+      "footprint": "Sentinel:SOT-23-6",
+      "source_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "SYSTEM_ENABLE",
+        "2": "GND",
+        "3": "MODEM_VDD",
+        "4": "SUP_CT",
+        "5": "SUP_SENSE",
+        "6": "MODEM_VDD"
+      },
+      "xy": [
+        23,
+        19
+      ],
+      "section": "supervisor",
+      "mpn": "TPS3808G01DBVR",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {
+        "1": "open_collector",
+        "2": "power_in",
+        "3": "input",
+        "5": "input",
+        "6": "power_in"
+      },
+      "names": {
+        "1": "RESET_N",
+        "2": "GND",
+        "3": "MR_N",
+        "4": "CT",
+        "5": "SENSE",
+        "6": "VDD"
+      },
+      "uuid": "cbf39d51-d583-5a67-b7a9-07ed607bae87",
+      "sch_height": 10.16,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          2.54,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          -2.54,
+          true
+        ],
+        [
+          "4",
+          17.78,
+          2.54,
+          false
+        ],
+        [
+          "5",
+          17.78,
+          0.0,
+          false
+        ],
+        [
+          "6",
+          17.78,
+          -2.54,
+          false
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "R11",
+      "value": "715k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "MODEM_VDD",
+        "2": "SUP_SENSE"
+      },
+      "xy": [
+        21,
+        22
+      ],
+      "section": "supervisor",
+      "mpn": "RC0402FR-07715KL",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "6a1b7675-c02a-55ae-bacb-c6eb1399d744",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07715KL"
+    },
+    {
+      "ref": "R12",
+      "value": "100k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "SUP_SENSE",
+        "2": "GND"
+      },
+      "xy": [
+        24,
+        22
+      ],
+      "section": "supervisor",
+      "mpn": "RC0402FR-07100KL",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "3e99d6a1-61cc-587f-86a8-57e72063f6be",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL"
+    },
+    {
+      "ref": "C22",
+      "value": "470nF 16V X7R",
+      "footprint": "Sentinel:C_0603_1608Metric",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "SUP_CT",
+        "2": "GND"
+      },
+      "xy": [
+        27,
+        20
+      ],
+      "section": "supervisor",
+      "mpn": "GRM188R71C474KA88D",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "eeed66b4-0079-5758-b8d1-b6c94fa50652",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM188R71C474KA88D"
+    },
+    {
+      "ref": "C23",
+      "value": "100nF 16V X7R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "MODEM_VDD",
+        "2": "GND"
+      },
+      "xy": [
+        27,
+        18
+      ],
+      "section": "supervisor",
+      "mpn": "GRM155R71C104KA88D",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "26a17870-d497-5d42-bebb-67ab1764afad",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88D"
+    },
+    {
+      "ref": "R13",
+      "value": "1M",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "BAT",
+        "2": "BAT_SENSE"
+      },
+      "xy": [
+        18,
+        5
+      ],
+      "section": "supervisor",
+      "mpn": "RC0402FR-071ML",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "6d88fe75-e505-5056-9661-dede954ac105",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-071ML"
+    },
+    {
+      "ref": "R14",
+      "value": "330k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "BAT_SENSE",
+        "2": "GND"
+      },
+      "xy": [
+        21,
+        5
+      ],
+      "section": "supervisor",
+      "mpn": "RC0402FR-07330KL",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "e835da8f-00db-5390-87cf-1a6d6664193e",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07330KL"
+    },
+    {
+      "ref": "C24",
+      "value": "100nF 16V X7R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "BAT_SENSE",
+        "2": "GND"
+      },
+      "xy": [
+        24,
+        5
+      ],
+      "section": "supervisor",
+      "mpn": "GRM155R71C104KA88D",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "a3dc2b54-89d0-5b2e-a95e-f39b55e092ee",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88D"
+    },
+    {
+      "ref": "U7",
+      "value": "W25Q64JVSSIQ",
+      "footprint": "Sentinel:SOIC-8_5.3x5.3mm_P1.27mm",
+      "source_footprint": "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
+      "pins": {
+        "1": "FLASH_CS",
+        "2": "FLASH_MISO",
+        "3": "+3V0_DIG",
+        "4": "GND",
+        "5": "FLASH_MOSI",
+        "6": "FLASH_CLK",
+        "7": "+3V0_DIG",
+        "8": "+3V0_DIG"
+      },
+      "xy": [
+        23,
+        10
+      ],
+      "section": "storage",
+      "mpn": "W25Q64JVSSIQ",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {
+        "1": "input",
+        "2": "output",
+        "3": "input",
+        "4": "power_in",
+        "5": "input",
+        "6": "input",
+        "7": "input",
+        "8": "power_in"
+      },
+      "names": {
+        "1": "CS_N",
+        "2": "DO",
+        "3": "WP_N",
+        "4": "GND",
+        "5": "DI",
+        "6": "CLK",
+        "7": "HOLD_N",
+        "8": "VCC"
+      },
+      "uuid": "8778d47c-d734-5d15-8e17-296cba2c79d8",
+      "sch_height": 12.7,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          3.81,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          1.27,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          -1.27,
+          true
+        ],
+        [
+          "4",
+          -17.78,
+          -3.81,
+          true
+        ],
+        [
+          "5",
+          17.78,
+          3.81,
+          false
+        ],
+        [
+          "6",
+          17.78,
+          1.27,
+          false
+        ],
+        [
+          "7",
+          17.78,
+          -1.27,
+          false
+        ],
+        [
+          "8",
+          17.78,
+          -3.81,
+          false
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "C25",
+      "value": "100nF 16V X7R",
+      "footprint": "Sentinel:C_0402_1005Metric",
+      "source_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "+3V0_DIG",
+        "2": "GND"
+      },
+      "xy": [
+        23,
+        14
+      ],
+      "section": "storage",
+      "mpn": "GRM155R71C104KA88D",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "90944ebc-5c1c-5a95-967c-82fa57c85538",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "Murata",
+      "sourcing_status": "Prototype selection; DC-bias qualification, packaging/lifecycle and PCBWay sourcing confirmation REQUIRED",
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88D"
+    },
+    {
+      "ref": "R15",
+      "value": "100k",
+      "footprint": "Sentinel:R_0402_1005Metric",
+      "source_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "FLASH_CS",
+        "2": "+3V0_DIG"
+      },
+      "xy": [
+        26,
+        14
+      ],
+      "section": "storage",
+      "mpn": "RC0402FR-07100KL",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "52cdc26d-ab91-5a68-b87b-9189cf1409d9",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital",
+      "manufacturer": "YAGEO",
+      "sourcing_status": "Manufacturer specification verified; PCBWay stock/placement confirmation pending",
+      "datasheet": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL"
+    },
+    {
+      "ref": "J2",
+      "value": "Nano-SIM 1.8V",
+      "footprint": "Sentinel:nanoSIM_GCT_SIM8060-6-0-14-00",
+      "source_footprint": "Connector_Card:nanoSIM_GCT_SIM8060-6-0-14-00",
+      "pins": {
+        "1": "SIM_1V8",
+        "2": "SIM_RST",
+        "3": "SIM_CLK",
+        "5": "GND",
+        "6": null,
+        "7": "SIM_IO",
+        "SH": "GND"
+      },
+      "xy": [
+        9,
+        12
+      ],
+      "section": "sim",
+      "mpn": "SIM8060-6-0-14-00",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "2684779a-dbc7-5bb0-a468-000bc905c6c5",
+      "sch_height": 12.7,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          3.81,
+          true
+        ],
+        [
+          "2",
+          -17.78,
+          1.27,
+          true
+        ],
+        [
+          "3",
+          -17.78,
+          -1.27,
+          true
+        ],
+        [
+          "5",
+          -17.78,
+          -3.81,
+          true
+        ],
+        [
+          "6",
+          17.78,
+          3.81,
+          false
+        ],
+        [
+          "7",
+          17.78,
+          1.27,
+          false
+        ],
+        [
+          "SH",
+          17.78,
+          -1.27,
+          false
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "D1",
+      "value": "PESD5V0U1UL",
+      "footprint": "Sentinel:D_SOD-882",
+      "source_footprint": "Diode_SMD:D_SOD-882",
+      "pins": {
+        "1": "SIM_1V8",
+        "2": "GND"
+      },
+      "xy": [
+        4,
+        22
+      ],
+      "section": "sim",
+      "mpn": "PESD5V0U1UL,315",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "uuid": "7e5791f2-b19b-5a3b-be7b-734a7d401f23",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "D2",
+      "value": "PESD5V0U1UL",
+      "footprint": "Sentinel:D_SOD-882",
+      "source_footprint": "Diode_SMD:D_SOD-882",
+      "pins": {
+        "1": "SIM_RST",
+        "2": "GND"
+      },
+      "xy": [
+        6,
+        22
+      ],
+      "section": "sim",
+      "mpn": "PESD5V0U1UL,315",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "uuid": "772e978e-294b-52f9-9008-91a64c07c44d",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "D3",
+      "value": "PESD5V0U1UL",
+      "footprint": "Sentinel:D_SOD-882",
+      "source_footprint": "Diode_SMD:D_SOD-882",
+      "pins": {
+        "1": "SIM_CLK",
+        "2": "GND"
+      },
+      "xy": [
+        8,
+        22
+      ],
+      "section": "sim",
+      "mpn": "PESD5V0U1UL,315",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "uuid": "db258e1b-7148-5b98-bd3c-ff9094a98f3c",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "D4",
+      "value": "PESD5V0U1UL",
+      "footprint": "Sentinel:D_SOD-882",
+      "source_footprint": "Diode_SMD:D_SOD-882",
+      "pins": {
+        "1": "SIM_IO",
+        "2": "GND"
+      },
+      "xy": [
+        10,
+        22
+      ],
+      "section": "sim",
+      "mpn": "PESD5V0U1UL,315",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "uuid": "e5c4ca2a-a349-5aa5-a363-6ec1058eec8f",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "D5",
+      "value": "PESD5V0U1UL",
+      "footprint": "Sentinel:D_SOD-882",
+      "source_footprint": "Diode_SMD:D_SOD-882",
+      "pins": {
+        "1": "CC1",
+        "2": "GND"
+      },
+      "xy": [
+        1.5,
+        29
+      ],
+      "section": "power",
+      "mpn": "PESD5V0U1UL,315",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "uuid": "76a22481-4d4d-5d2f-a31b-a56572ce83b2",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "D6",
+      "value": "PESD5V0U1UL",
+      "footprint": "Sentinel:D_SOD-882",
+      "source_footprint": "Diode_SMD:D_SOD-882",
+      "pins": {
+        "1": "CC2",
+        "2": "GND"
+      },
+      "xy": [
+        1.5,
+        31
+      ],
+      "section": "power",
+      "mpn": "PESD5V0U1UL,315",
+      "angle": 0,
+      "side": "F",
+      "dnp": false,
+      "types": {},
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "uuid": "6fc3bf27-8757-5e85-9194-855b9b10f48f",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "D7",
+      "value": "PESD5V0U1UL",
+      "footprint": "Sentinel:D_SOD-882",
+      "source_footprint": "Diode_SMD:D_SOD-882",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "xy": [
+        8,
+        32
+      ],
+      "section": "power",
+      "mpn": "PESD5V0U1UL,315",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "uuid": "c031d445-6f9f-51fa-8a26-8099b9f451ce",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ],
+        [
+          "2",
+          17.78,
+          0.0,
+          false
+        ]
+      ],
+      "sheet": "power"
+    },
+    {
+      "ref": "TP4",
+      "value": "GND",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "GND"
+      },
+      "xy": [
+        3,
+        26
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "fd95980a-8355-509b-bb1d-dff9f1f8db5c",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP5",
+      "value": "+3V0_DIG",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "+3V0_DIG"
+      },
+      "xy": [
+        5,
+        26
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "5d4cabc8-1a86-56a8-bbb8-559115f75bc8",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP6",
+      "value": "SWDIO",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "SWDIO"
+      },
+      "xy": [
+        7,
+        26
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "9e734d40-1433-5840-ac79-910edeee72d1",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP7",
+      "value": "SWDCLK",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "SWDCLK"
+      },
+      "xy": [
+        9,
+        26
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "7d11ea0e-54a3-540d-9e50-d479b26c2a26",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP8",
+      "value": "NRF_RESET_N",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "NRF_RESET_N"
+      },
+      "xy": [
+        11,
+        26
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "4bfb0018-a5ca-509b-abab-0f0d41580e3b",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP9",
+      "value": "UART_TX",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "UART_TX"
+      },
+      "xy": [
+        3,
+        28
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "2198061e-5f81-53ad-ad1d-5a7328633621",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP10",
+      "value": "UART_RX",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "UART_RX"
+      },
+      "xy": [
+        5,
+        28
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "0167e02c-7f1b-5205-80b7-b126c038563c",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP11",
+      "value": "SYSTEM_ENABLE",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "SYSTEM_ENABLE"
+      },
+      "xy": [
+        7,
+        28
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "d95e7643-58f1-595d-8b3a-d3d8fb57998b",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    },
+    {
+      "ref": "TP12",
+      "value": "MODEM_VDD",
+      "footprint": "Sentinel:TestPoint_Pad_D1.0mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "MODEM_VDD"
+      },
+      "xy": [
+        9,
+        28
+      ],
+      "section": "service",
+      "mpn": "",
+      "angle": 0,
+      "side": "B",
+      "dnp": false,
+      "types": {},
+      "names": {},
+      "uuid": "6714aebe-21a9-587f-b910-ac2653f59ca7",
+      "sch_height": 5.08,
+      "sch_pins": [
+        [
+          "1",
+          -17.78,
+          0.0,
+          true
+        ]
+      ],
+      "sheet": "digital"
+    }
+  ]
+}

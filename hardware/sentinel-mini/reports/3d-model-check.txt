@@ -1,0 +1,1 @@
+PASS: main PCB differs from previous archive only in model paths. All referenced models resolve locally. Electrical geometry unchanged. Four component bodies are approximate visualizations. Battery study is a separate board.

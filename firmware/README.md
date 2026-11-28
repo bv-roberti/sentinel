@@ -1,5 +1,7 @@
 # LILYGO T-SIM7000G firmware
 
+This remains the existing **ESP32 + SIM7000G** application. The custom Sentinel Mini PCB instead uses **nRF9151 + MAX-M10S** and needs a separate port; see [Mini migration](mini/README.md). Hardware-independent logic now lives in [common/](common/README.md), with compatibility includes preserving this application's build paths. No Mini firmware image exists yet.
+
 Target: ESP32-WROVER-B with SIM7000G. Verify your PCB revision against the [LILYGO schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G/tree/master/schematic). The firmware assumes modem RX/TX 26/27, power key 4, active-low LED 12, battery ADC 35, and GNSS antenna power through modem GPIO4. USB serial is 115200 baud.
 
 Modem DTR is held low on GPIO25 to keep its UART awake. Startup probes AT before pulsing the power key, then initializes the modem and SIM. Serial status distinguishes no UART response from initialization failure; neither alone proves insufficient USB power. Startup follows the pin mapping and DTR guidance in [LILYGO ATdebug](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/main/examples/ATdebug).

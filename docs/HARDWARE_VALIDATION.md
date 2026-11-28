@@ -1,5 +1,21 @@
 # Hardware acceptance checklist
 
+## Sentinel Mini A0 migration — 2026-11-02
+
+Mini is a different board (nRF9151/MAX-M10S); ESP32 bench results below do not validate it. The shared-header relocation changes no pins, power, timing, queue algorithms, modem commands, TLS or sleep behavior. The Nordic port is not implemented or flashed.
+
+- [ ] Verify custom board description, SWD/UART access, 3.0 V I/O and GPS UART direction against A0 CAD; USB-C is charging-only.
+- [ ] Verify GNSS enable sequencing and no back-power through UART/PPS when its supply is off.
+- [ ] Calibrate the 1 MΩ/330 kΩ ADC divider and validate supervisor cutoff, restart behavior and USB100/battery burst margin.
+- [ ] Prove external flash durability, authenticated encryption, unique IDs and replay-safe per-event acknowledgment through sudden power loss.
+- [ ] Validate Nordic TLS chain/hostname/time rejection and independent device provisioning; exercise no-GNSS cold boot without insecure fallback.
+- [ ] Validate MAX-M10S acquisition and LTE coexistence with the actual battery, antennas and enclosure.
+- [ ] Complete secure boot/debug restrictions/update recovery and a 72-hour soak before release; do not inherit ESP32 eFuse/NVS assumptions.
+
+See `firmware/mini/README.md` and `hardware/sentinel-mini/VALIDATION.md` for migration and fabrication gates.
+
+## Existing ESP32 board
+
 All items below are **unverified on physical hardware** until an operator records board revision, modem firmware (`ATI`), carrier, date and measured results. A successful compile is not a substitute.
 
 - [ ] Confirm exact T-SIM7000G PCB, WROVER module, pin mapping, flash size and antennas.

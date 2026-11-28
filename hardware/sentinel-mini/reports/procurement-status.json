@@ -1,0 +1,16 @@
+{
+  "status": "HOLD",
+  "manufacturer_target": "PCBWay",
+  "fitted_count": 55,
+  "missing_mpn": [],
+  "consistency_errors": [],
+  "remaining_gates": [
+    "Capacitor specifications, DC-bias margins and supplier stock approval",
+    "PCBWay stack-up and 50-ohm geometry agreement",
+    "Battery SKU, NTC curve, charging/timer and power integrity review",
+    "Electrical and footprint review plus assembly DFM",
+    "Antenna SKUs and enclosure integration",
+    "Nordic firmware implementation and first-article test procedure"
+  ],
+  "note": "A filled MPN does not imply stock, electrical qualification or order approval."
+}

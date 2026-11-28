@@ -1,0 +1,9 @@
+#VRML V2.0 utf8
+# Simplified visualization, not a manufacturer mechanical model.
+Transform { translation 0.0 0.0 0.09842519685039369 children [ Shape { appearance Appearance { material Material { diffuseColor .10 .10 .10 } } geometry Box { size 4.606299212598425 5.511811023622047 0.19685039370078738 } } ] }
+Transform { translation 0.0 0.0 0.2755905511811023 children [ Shape { appearance Appearance { material Material { diffuseColor .9 .85 .7 } } geometry Box { size 3.4645669291338583 4.84251968503937 0.23622047244094488 } } ] }
+Transform { translation -2.125984251968504 0.0 0.41338582677165353 children [ Shape { appearance Appearance { material Material { diffuseColor .65 .67 .7 } } geometry Box { size 0.2755905511811023 5.511811023622047 0.2755905511811023 } } ] }
+Transform { translation 2.125984251968504 0.0 0.41338582677165353 children [ Shape { appearance Appearance { material Material { diffuseColor .65 .67 .7 } } geometry Box { size 0.2755905511811023 5.511811023622047 0.2755905511811023 } } ] }
+Transform { translation 0.0 2.5196850393700787 0.47244094488188976 children [ Shape { appearance Appearance { material Material { diffuseColor .65 .67 .7 } } geometry Box { size 4.251968503937008 0.3543307086614173 0.15748031496062992 } } ] }
+Transform { translation 0.0 -2.5196850393700787 0.47244094488188976 children [ Shape { appearance Appearance { material Material { diffuseColor .65 .67 .7 } } geometry Box { size 4.251968503937008 0.3543307086614173 0.15748031496062992 } } ] }
+Transform { translation 0.0 0.0 0.4921259842519685 children [ Shape { appearance Appearance { material Material { diffuseColor .65 .67 .7 } } geometry Box { size 4.251968503937008 0.5905511811023622 0.14173228346456693 } } ] }

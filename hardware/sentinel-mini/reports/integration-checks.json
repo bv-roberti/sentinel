@@ -1,0 +1,8 @@
+{
+  "pcb_geometry_unchanged_except_mpn": true,
+  "erc_violations": 0,
+  "drc_violations": 0,
+  "unconnected": 0,
+  "schematic_parity_issues": 0,
+  "hardware_tested": false
+}

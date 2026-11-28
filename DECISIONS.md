@@ -1,5 +1,42 @@
 # Implementation decisions
 
+## 3D visualization repair
+
+- Replace unresolved U1, U2, U3 and J2 model paths with project-authored simplified VRML bodies and bundle existing KiCad library models locally. Clearly identify approximate geometry in cad/3D-MODELS.md. Electrical PCB text is verified identical apart from model paths.
+- Show a provisional 500 mAh battery in a separate exploded assembly-study PCB. Its offset is illustrative, with no enclosure-fit or procurement approval implied. Manufacturing exports continue to target the main board.
+
+## Production audit — 2026-11-08
+
+- Hold A0 fabrication/production release. The file audit found 36 blank MPN rows out of 55 fitted components, absent Nordic firmware, provisional RF geometry and incomplete complete-product battery/antenna/enclosure integration.
+- Add specific review gates for BQ24074 default fast-charge timer margin with the proposed 500 mAh pack and MAX-M10S backup-state loss when its V_IO rail is switched off. Resolve these before promising recharge time or battery-efficient tracking.
+- Correct the stale project archive to include current battery/product documents and the audit. Valid Gerber syntax, net connectivity and ZIP integrity support engineering review but do not authorize manufacturing. Record findings in hardware/sentinel-mini/PRODUCTION_AUDIT.md.
+
+## Integrated battery product scope — 2026-11-08
+
+- User requires a small complete tracker with installed battery, SIM, antennas and enclosure, delivered ready for customer use. Separate battery procurement is acceptable upstream. Keep initial finished quantity at five or fewer.
+- Adopt a 500 mAh protected 3.7 V / 4.2 V 1S LiPo with thermally attached 10 kΩ NTC as a working baseline. Specify discharge capability and qualify cellular voltage droop before approving a supplier SKU. Adafruit 1578 is documented as an unapproved sample candidate with missing NTC, 500 mA datasheet limit and current stock constraints. No battery was ordered.
+- Record a provisional 40 × 55 × 16 mm enclosure study envelope, pending antenna/pack fit, and explicit measured-current runtime targets. Low-power firmware, movement wake, shipping shutdown and user status indication require further implementation. These requirements do not modify or release A0 CAD.
+- Prefer a PCBWay complete-product quote because it publishes box-build capability. JLCPCB publishes PCBA-only integration scope and excludes batteries from consignment. Battery acceptance, one-to-five-unit box-build minimums and California shipping require a specific quote. See hardware/sentinel-mini/BATTERY_AND_PRODUCT.md for sources and acceptance requirements.
+
+## Firmware platform split — 2026-11-02
+
+- Preserve the ESP32/SIM7000 application and its PlatformIO targets. The Mini A0 design has no ESP32; nRF9151 runs the future application and cellular stack, with separate MAX-M10S GNSS. This is a platform port, not a pin-only update.
+- Move only hardware-independent tracking and queue-name headers to firmware/common/include, retaining compatibility wrappers. No algorithm, durable-storage behavior, protocol or deployed-device state changes. Record Nordic migration separately in firmware/mini; no flashable Nordic image is claimed.
+- Keep backend/dashboard contracts shared and device identities distinct. USB on A0 is charging-only, so use SWD/UART service access for future programming/provisioning. Nordic security and external-flash durability require their own implementation and hardware acceptance.
+
+## Custom PCB engineering revision A0 — 2026-10-25
+
+- Built native KiCad 10 schematic, local symbol/footprint libraries and routed 30 × 40 mm four-layer layout under hardware/sentinel-mini. Assembly uses both sides to fit nano-SIM and flash. In1.Cu is ground; RF feeds were manually laid out and other nets routed locally with Freerouting. Final ERC/DRC/parity reports have zero findings and zero unconnected items under configured rules.
+- Selected nRF9151 plus separate MAX-M10S, BQ24074 USB100 charging/power path, separate 3.0 V LDOs, TPS3808 undervoltage supervision, 8 MiB SPI NOR, cabled passive GNSS/LTE antennas and protected 1S cell with 10 kΩ NTC. Cell and antennas remain external selections; size excludes them. Firmware is unchanged and requires a Nordic port.
+- Generated Gerber/drill ZIP and assembly CSVs as **DRAFT—DO NOT ORDER**. Exact passive MPNs, RF impedance/stack-up, footprint/paste review, power/ground review and hardware tests remain release gates. Clean CAD checks do not establish GPS quality, runtime or readiness for manufacture. No manufacturer upload or order occurred.
+
+## Custom PCB concept recorded 2026-10-25
+
+- **Sentinel Mini scope.** Add an independent preliminary hardware project under `hardware/sentinel-mini/` for at most five California-delivered prototypes. User selected USB-rechargeable battery power and smallest practical size. Runtime and enclosure limits remain open; no manufacturing order or production-ready CAD is implied.
+- **Size versus reception.** Propose a 30 × 40 mm four-layer target with nRF9151 cellular/application processing, separate MAX-M10S GNSS, nano-SIM and cabled antennas in a plastic enclosure. Size is an unverified placement target. Separate GNSS favors acquisition independence; antenna and battery geometry constrain the complete device. Integrated GNSS remains a smaller alternative requiring comparison tests.
+- **Migration and trust boundaries.** A Nordic firmware port is required; keep current firmware working independently. Preserve verified TLS, protected device credentials, encrypted durable offline storage and existing backend/dashboard identity separation. External flash encryption is explicit work, not assumed hardware behavior. Manufacturing files must contain no production credentials.
+- **Prototype release.** Deliver architecture, shortlist, quote brief and acceptance gates now; complete exact parts, schematic, layout, ERC/DRC, RF/power review and hardware validation before manufacturing release. Battery runtime, GPS accuracy and radio/carrier compliance are not claimed by the concept.
+
 Recorded 2026-10-10. Product name: **Sentinel**; monorepo/package name: **h6-gps-tracker**. This is a production-oriented v1 with explicit deployment and hardware acceptance gates, not a claim of field-tested theft prevention.
 
 1. **Serverless, no VPC.** HTTP API, two Python 3.13 ARM64 Lambda functions sharing the same handler source, three on-demand DynamoDB tables, Cognito, and Netlify. Separate runtime roles constrain dashboard and ingestion operations. No NAT, server, WebSocket, stream, scheduler, or notification service is required.
@@ -44,9 +81,33 @@ Recorded 2026-10-10. Product name: **Sentinel**; monorepo/package name: **h6-gps
 
 ## Customer portal flow — 2026-11-08
 
+- **Integrated Mini prototype:** keep the 30 x 40 mm PCB and evaluate an internal
+  Taoglas FXP611 passive GNSS antenna and FXP40 cellular antenna in one plastic
+  enclosure with an isolated battery cradle. Preserve the GNSS vendor's 10 mm
+  metal clearance in the fit study. A 500 mAh custom protected pack needs 1 A
+  discharge margin and a fully matched charging-temperature window; the existing
+  BQ24074/direct B3380 NTC arrangement is not approved for 0–45 C cells. Exact
+  passive MPN selection is tracked separately from electrical qualification.
+  Prototype quantity remains 1–5; CAD fit-study exports do not release production.
+
+- **Mini prototype sourcing:** user selected PCBWay for one assembled prototype,
+  with an alternative quote for five maximum. Manufacturer-confirmed stack-up
+  and RF geometry are required before final copper release. Select exact
+  resistor MPNs without changing values/routing; retain an explicit procurement
+  hold for capacitors, battery, power/RF review and assembly qualification.
+  Engineering quotation is separate from fabrication authorization. No order
+  or external message is implied by preparing the review package.
+
 - Replace the fixed H6 dashboard with account-owned tracker selection, an empty-account welcome, two-step tag claiming/naming, resumable first-connection guidance, renaming, and a map-first detail view. Coordinates remain available as an accessibility/fallback input; safe zones use a map point, name and radius slider. One circular zone per tracker remains the supported scope.
 - Enable Cognito self-registration with email confirmation. Add an owner-subject DynamoDB index (keys only), then consistently recheck each device's ownership before returning its public summary. No table scans or device secrets are available to the dashboard. Every device operation retains ownership checks; mutations condition on the owner as well.
 - New unowned tags carry a separate random 256-bit setup code. Store only its SHA-256 digest; atomically assign ownership and consume the digest on claim. Manufacturing writes customer claim data separately from firmware credentials. Existing owner-provisioned devices remain usable without claiming. Manual setup-code entry is implemented; QR scanning and address search are deferred.
 - Implement tracking policy v1 on ESP32: Everyday retains 10-second moving / 5-minute stationary targets; battery saver samples/uploads every 15 minutes; a 15/30/60-minute live request targets 10 seconds and automatically returns to the saved regular mode at UTC expiry. Local theft detection overrides saver. Existing continuous GNSS probing, retry backoff and durable acknowledged queue remain. No deep sleep or measured battery-life claim is introduced. Nordic Mini firmware is still a separate, unimplemented port.
 - Expose mode controls only after firmware advertises tracking_policy_version=1. Version acknowledgments distinguish requested changes from confirmed settings; live expiry remains fixed when editing other settings. Refresh saved data does not command a new fix. Connection status accounts for saver cadence; zone status explicitly refers to the last recorded location and uncertain boundaries.
 - External email/SMS/push delivery remains outside this implementation and is stated on the protection card. Dashboard activity still polls while open. This is not an unattended notification service. No cloud resources were applied, site published, or physical tracker flashed by this change.
+
+## Shared repository handoff — 2026-11-28
+
+- Add constituition.md as the requested project summary for collaborating agents.
+  AGENTS.md and detailed subsystem contracts/validation remain authoritative.
+- Share source and review artifacts; exclude local CAD history and downloaded
+  tools/caches. Publication does not authorize deployment or manufacturing.

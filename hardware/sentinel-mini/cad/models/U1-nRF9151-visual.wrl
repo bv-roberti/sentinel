@@ -1,0 +1,5 @@
+#VRML V2.0 utf8
+# Simplified visualization, not a manufacturer mechanical model.
+Transform { translation 0.0 0.0 0.05905511811023622 children [ Shape { appearance Appearance { material Material { diffuseColor .12 .15 .12 } } geometry Box { size 4.763779527559055 4.3700787401574805 0.11811023622047244 } } ] }
+Transform { translation 0.0 0.0 0.452755905511811 children [ Shape { appearance Appearance { material Material { diffuseColor .68 .69 .70 } } geometry Box { size 4.68503937007874 4.291338582677166 0.6692913385826771 } } ] }
+Transform { translation -1.889763779527559 1.6929133858267715 0.7952755905511811 children [ Shape { appearance Appearance { material Material { diffuseColor .12 .12 .12 } } geometry Box { size 0.23622047244094488 0.23622047244094488 0.015748031496062992 } } ] }
